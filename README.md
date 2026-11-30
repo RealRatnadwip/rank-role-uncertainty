@@ -46,6 +46,6 @@ Reproducible simulation seeds, figure scripts, unit tests, and the 20-module
 Lean 4 suite are documented in [TECHNICAL.md](TECHNICAL.md).
 
 Written by **Ratnadwip Sarkar** (`me@ratnadwip.com`, ORCID: [0009-0004-9098-8696](https://orcid.org/0009-0004-9098-8696)),
-with **Koushik Mondal** (`koushikmondal0069@gmail.com`), **Himanshu Malik** (`hello@himanshum.com`),
+with **Koushik Mondal** (`koushikmondal0069@gmail.com`), **Himanshu Malik** (`hello@himanshum.com`, ORCID: [0009-0004-4877-9604](https://orcid.org/0009-0004-4877-9604)),
 and **Saswata Howladar** (`nwolf8014@gmail.com`) at the Department of Computer Science and Engineering,
 Hooghly Engineering & Technology College.

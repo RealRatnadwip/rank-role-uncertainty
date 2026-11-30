@@ -442,13 +442,17 @@ a {
   transition: fill 0.35s ease;
 }
 
+#collapseRing {
+  transform-origin: 180px 84px;
+}
+
 #collapseRing.is-pulsing {
   animation: pokePulse 0.65s var(--ease-subtle) forwards;
 }
 
 @keyframes pokePulse {
-  0% { r: 6; opacity: 0.75; }
-  100% { r: 64; opacity: 0; }
+  0% { transform: scale(0.12); opacity: 0.8; }
+  100% { transform: scale(1.04); opacity: 0; }
 }
 
 .plate-bars {
@@ -955,25 +959,4 @@ code {
 @media (min-width: 2560px) {
   html { font-size: 23px; }
   :root { --container-max: 1780px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-copy,
-  .specimen-plate,
-  .reveal,
-  .vec-arc,
-  .vec-node,
-  .bar-fill,
-  .btn,
-  .ctrl-btn,
-  .panel,
-  .cell,
-  .top-nav .nav-link::after,
-  .brand-mark,
-  .crop-mark {
-    opacity: 1;
-    transform: none;
-    animation: none;
-    transition: none;
-  }
 }

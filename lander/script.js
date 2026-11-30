@@ -127,6 +127,15 @@
 
   /* Subtle scroll reveal for sections */
   const revealNodes = document.querySelectorAll(".reveal");
+  function revealVisibleNow() {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    revealNodes.forEach((node) => {
+      if (!node.classList.contains("is-visible") && node.getBoundingClientRect().top < vh - 20) {
+        node.classList.add("is-visible");
+      }
+    });
+  }
+
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(
       (entries) => {
@@ -137,9 +146,10 @@
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0.02 }
     );
     revealNodes.forEach((node) => io.observe(node));
+    requestAnimationFrame(revealVisibleNow);
   } else {
     revealNodes.forEach((node) => node.classList.add("is-visible"));
   }

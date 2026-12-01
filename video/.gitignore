@@ -1,0 +1,27 @@
+# Python virtual environment and caches
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Manim intermediate media, partial movie files, and TeX caches
+media/
+renders/previews/
+renders/long-form/
+renders/short-form/
+source/scenes/media/
+*.log
+*.aux
+*.dvi
+*.svg
+
+# Intermediate audio stems (keep scripts, configs, and source code versioned)
+assets/audio/*.wav
+assets/audio/*.mp3
+assets/audio/segments/
+assets/music/*.wav
+assets/sfx/*.wav
+
+# Large binary MP4 exports (rendered locally in video/exports/, documented in README.md)
+# Note: remove these two lines if Git LFS is configured for binary video artifacts.
+exports/*.mp4

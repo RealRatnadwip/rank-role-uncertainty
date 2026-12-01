@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:03.941
+Having more than one person in your life doesn't mean nobody is first.
+
+00:00:04.841 --> 00:00:10.070
+If two people both have weight < 1, is nobody first?
+
+00:00:10.770 --> 00:00:21.349
+w = (0.99, 0.01): both < 1, yet G1 is overwhelmingly Rank 1.
+
+00:00:22.549 --> 00:00:34.272
+True indeterminacy needs a SharedMaximum tie or context-driven role flips.
+
+00:00:35.422 --> 00:00:41.891
+When rank R̂ and role L̂ don't commute, Robertson's bound applies.
+
+00:00:42.841 --> 00:00:49.916
+Watch the full 8-minute breakdown + Lean 4 proofs.

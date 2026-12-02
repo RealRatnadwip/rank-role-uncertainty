@@ -1,46 +1,46 @@
 {
   "long_form": {
-    "total_duration": 547.6495,
+    "total_duration": 547.5423,
     "scenes": {
       "scene01": {
         "start": 0.0,
-        "end": 44.6588,
-        "duration": 44.6588
+        "end": 44.5733,
+        "duration": 44.5733
       },
       "scene02": {
-        "start": 44.6588,
-        "end": 105.0843,
+        "start": 44.5733,
+        "end": 104.9988,
         "duration": 60.4255
       },
       "scene03": {
-        "start": 105.0843,
-        "end": 179.627,
+        "start": 104.9988,
+        "end": 179.5415,
         "duration": 74.5427
       },
       "scene04": {
-        "start": 179.627,
-        "end": 251.3002,
-        "duration": 71.6732
+        "start": 179.5415,
+        "end": 251.1898,
+        "duration": 71.6483
       },
       "scene05": {
-        "start": 251.3002,
-        "end": 360.6072,
+        "start": 251.1898,
+        "end": 360.4968,
         "duration": 109.307
       },
       "scene06": {
-        "start": 360.6072,
-        "end": 424.4341,
-        "duration": 63.8269
+        "start": 360.4968,
+        "end": 424.3236,
+        "duration": 63.8268
       },
       "scene07": {
-        "start": 424.4341,
-        "end": 496.7462,
+        "start": 424.3236,
+        "end": 496.6357,
         "duration": 72.3121
       },
       "scene08": {
-        "start": 496.7462,
-        "end": 547.6495,
-        "duration": 50.9033
+        "start": 496.6357,
+        "end": 547.5423,
+        "duration": 50.9066
       }
     },
     "beats": [
@@ -80,400 +80,400 @@
         "scene": "scene01",
         "beat": "s01_05",
         "start": 18.4247,
-        "end": 24.0895,
-        "scene_advance_end": 24.3395,
+        "end": 24.004,
+        "scene_advance_end": 24.254,
         "caption": "One gets weekend dinners. Another gets the 2 a.m. voice notes."
       },
       {
         "scene": "scene01",
         "beat": "s01_06",
-        "start": 24.3395,
-        "end": 32.2041,
-        "scene_advance_end": 32.7541,
+        "start": 24.254,
+        "end": 32.1186,
+        "scene_advance_end": 32.6686,
         "caption": "A third handles logistics. A fourth gets a check-in every few weeks."
       },
       {
         "scene": "scene01",
         "beat": "s01_07",
-        "start": 32.7541,
-        "end": 36.1796,
-        "scene_advance_end": 37.0796,
+        "start": 32.6686,
+        "end": 36.0941,
+        "scene_advance_end": 36.9941,
         "caption": "Then one day, someone asks: \"So what are we?\""
       },
       {
         "scene": "scene01",
         "beat": "s01_08",
-        "start": 37.0796,
-        "end": 43.8588,
-        "scene_advance_end": 44.6588,
+        "start": 36.9941,
+        "end": 43.7733,
+        "scene_advance_end": 44.5733,
         "caption": "Maybe the pause isn't dishonesty. Maybe the list never existed."
       },
       {
         "scene": "scene02",
         "beat": "s02_01",
-        "start": 44.6588,
-        "end": 56.7663,
-        "scene_advance_end": 57.1663,
+        "start": 44.5733,
+        "end": 56.6807,
+        "scene_advance_end": 57.0807,
         "caption": "Classical matching theory (Gale\u2013Shapley, 1962) starts with a total order."
       },
       {
         "scene": "scene02",
         "beat": "s02_02",
-        "start": 57.1663,
-        "end": 60.4432,
-        "scene_advance_end": 60.8932,
+        "start": 57.0807,
+        "end": 60.3577,
+        "scene_advance_end": 60.8077,
         "caption": "That works when comparing candidates along a single dimension."
       },
       {
         "scene": "scene02",
         "beat": "s02_03",
-        "start": 60.8932,
-        "end": 66.9704,
-        "scene_advance_end": 67.3204,
+        "start": 60.8077,
+        "end": 66.8849,
+        "scene_advance_end": 67.2349,
         "caption": "The trouble starts when partners specialize in different roles."
       },
       {
         "scene": "scene02",
         "beat": "s02_04",
-        "start": 67.3204,
-        "end": 77.9025,
-        "scene_advance_end": 78.2525,
+        "start": 67.2349,
+        "end": 77.817,
+        "scene_advance_end": 78.167,
         "caption": "When G1, G2, and G3 peak on disjoint roles, no one Pareto-dominates."
       },
       {
         "scene": "scene02",
         "beat": "s02_05",
-        "start": 78.2525,
-        "end": 83.3065,
-        "scene_advance_end": 83.7565,
+        "start": 78.167,
+        "end": 83.221,
+        "scene_advance_end": 83.671,
         "caption": "Flattening incomparable peaks onto one ladder discards structure."
       },
       {
         "scene": "scene02",
         "beat": "s02_06",
-        "start": 83.7565,
-        "end": 96.9292,
-        "scene_advance_end": 97.3792,
+        "start": 83.671,
+        "end": 96.8436,
+        "scene_advance_end": 97.2936,
         "caption": "Pairwise context voting can even cycle: G1 \u227b G2 \u227b G3 \u227b G1."
       },
       {
         "scene": "scene02",
         "beat": "s02_07",
-        "start": 97.3792,
-        "end": 104.3343,
-        "scene_advance_end": 105.0843,
+        "start": 97.2936,
+        "end": 104.2488,
+        "scene_advance_end": 104.9988,
         "caption": "Asking \"who is first?\" without a context asks for an undefined number."
       },
       {
         "scene": "scene03",
         "beat": "s03_01",
-        "start": 105.0843,
-        "end": 111.8545,
-        "scene_advance_end": 112.2045,
+        "start": 104.9988,
+        "end": 111.769,
+        "scene_advance_end": 112.119,
         "caption": "RST replaces the 1D list with a non-negative role matrix M."
       },
       {
         "scene": "scene03",
         "beat": "s03_02",
-        "start": 112.2045,
-        "end": 124.7166,
-        "scene_advance_end": 125.1166,
+        "start": 112.119,
+        "end": 124.6311,
+        "scene_advance_end": 125.0311,
         "caption": "Rows are partners G1\u2013G4; columns are five distinct functional roles."
       },
       {
         "scene": "scene03",
         "beat": "s03_03",
-        "start": 125.1166,
-        "end": 134.251,
-        "scene_advance_end": 134.601,
+        "start": 125.0311,
+        "end": 134.1655,
+        "scene_advance_end": 134.5155,
         "caption": "Zero-safe column normalization yields M\u0303 (guarding empty roles)."
       },
       {
         "scene": "scene03",
         "beat": "s03_04",
-        "start": 134.601,
-        "end": 145.2308,
-        "scene_advance_end": 145.6808,
+        "start": 134.5155,
+        "end": 145.1453,
+        "scene_advance_end": 145.5953,
         "caption": "Each partner dominates at least one distinct column of M\u0303."
       },
       {
         "scene": "scene03",
         "beat": "s03_05",
-        "start": 145.6808,
-        "end": 152.7256,
-        "scene_advance_end": 153.0756,
+        "start": 145.5953,
+        "end": 152.6401,
+        "scene_advance_end": 152.9901,
         "caption": "Forcing a scalar score G_i(\u03b1) = \u03a3 \u03b1_j M\u0303_ij requires context weights \u03b1."
       },
       {
         "scene": "scene03",
         "beat": "s03_06",
-        "start": 153.0756,
-        "end": 158.3797,
-        "scene_advance_end": 158.7297,
+        "start": 152.9901,
+        "end": 158.2942,
+        "scene_advance_end": 158.6442,
         "caption": "Under visibility weights \u03b1_vis, G1 leads at 0.4167."
       },
       {
         "scene": "scene03",
         "beat": "s03_07",
-        "start": 158.7297,
-        "end": 165.7548,
-        "scene_advance_end": 166.2048,
+        "start": 158.6442,
+        "end": 165.6693,
+        "scene_advance_end": 166.1193,
         "caption": "Under support weights \u03b1_sup, rank 1 flips to G2 at 0.3508."
       },
       {
         "scene": "scene03",
         "beat": "s03_08",
-        "start": 166.2048,
-        "end": 178.827,
-        "scene_advance_end": 179.627,
+        "start": 166.1193,
+        "end": 178.7415,
+        "scene_advance_end": 179.5415,
         "caption": "Across 1,000 Dirichlet weightings, all four partners win rank 1 (19%\u201333%)."
       },
       {
         "scene": "scene04",
         "beat": "s04_01",
-        "start": 179.627,
-        "end": 187.021,
-        "scene_advance_end": 187.421,
+        "start": 179.5415,
+        "end": 186.9355,
+        "scene_advance_end": 187.3355,
         "caption": "Here is where an earlier version of the model fixed a subtle flaw."
       },
       {
         "scene": "scene04",
         "beat": "s04_02",
-        "start": 187.421,
-        "end": 198.1152,
-        "scene_advance_end": 198.4652,
+        "start": 187.3355,
+        "end": 198.0297,
+        "scene_advance_end": 198.3797,
         "caption": "Weights w \u2208 \u0394^(n-1) lift to unit state |\u03a8\u27e9 = \u03a3 a_i |e_i\u27e9 \u2297 |G_i\u27e9."
       },
       {
         "scene": "scene04",
         "beat": "s04_03",
-        "start": 198.4652,
-        "end": 212.1179,
-        "scene_advance_end": 212.5679,
+        "start": 198.3797,
+        "end": 212.0075,
+        "scene_advance_end": 212.4575,
         "caption": "Algebraic analogy only\u2014not literal quantum physics or measured phases."
       },
       {
         "scene": "scene04",
         "beat": "s04_04",
-        "start": 212.5679,
-        "end": 224.7052,
-        "scene_advance_end": 225.0552,
+        "start": 212.4575,
+        "end": 224.5948,
+        "scene_advance_end": 224.9448,
         "caption": "The trap: assuming w_k < 1 for all k means nobody is first."
       },
       {
         "scene": "scene04",
         "beat": "s04_05",
-        "start": 225.0552,
-        "end": 238.1547,
-        "scene_advance_end": 238.5047,
+        "start": 224.9448,
+        "end": 238.0443,
+        "scene_advance_end": 238.3943,
         "caption": "Counterexample w = (0.99, 0.01): every w_k < 1, yet G1 is still Rank 1."
       },
       {
         "scene": "scene04",
         "beat": "s04_06",
-        "start": 238.5047,
-        "end": 250.5002,
-        "scene_advance_end": 251.3002,
+        "start": 238.3943,
+        "end": 250.3898,
+        "scene_advance_end": 251.1898,
         "caption": "True rank-1 indeterminacy requires SharedMaximum ties or context reversals."
       },
       {
         "scene": "scene05",
         "beat": "s05_01",
-        "start": 251.3002,
-        "end": 257.6136,
-        "scene_advance_end": 258.0136,
+        "start": 251.1898,
+        "end": 257.5032,
+        "scene_advance_end": 257.9032,
         "caption": "This brings us to the central Rank-Role Uncertainty construction."
       },
       {
         "scene": "scene05",
         "beat": "s05_02",
-        "start": 258.0136,
-        "end": 265.0272,
-        "scene_advance_end": 265.3772,
+        "start": 257.9032,
+        "end": 264.9168,
+        "scene_advance_end": 265.2668,
         "caption": "Model \"where do I stand?\" as R\u0302 and \"what am I to you?\" as L\u0302."
       },
       {
         "scene": "scene05",
         "beat": "s05_03",
-        "start": 265.3772,
-        "end": 280.1039,
-        "scene_advance_end": 280.5539,
+        "start": 265.2668,
+        "end": 279.9935,
+        "scene_advance_end": 280.4435,
         "caption": "At zero context rotation (\u03b3 = 0), diagonal operators commute: [R\u0302, L\u0302] = 0."
       },
       {
         "scene": "scene05",
         "beat": "s05_04",
-        "start": 280.5539,
-        "end": 289.8216,
-        "scene_advance_end": 290.1716,
+        "start": 280.4435,
+        "end": 289.7112,
+        "scene_advance_end": 290.0612,
         "caption": "Context shifts rotate the role basis via L\u0302(\u03b3) = U(\u03b3)\u2020 D_L U(\u03b3)."
       },
       {
         "scene": "scene05",
         "beat": "s05_05",
-        "start": 290.1716,
-        "end": 300.7106,
-        "scene_advance_end": 301.1606,
+        "start": 290.0612,
+        "end": 300.6002,
+        "scene_advance_end": 301.0502,
         "caption": "When \u03b3 \u2260 0, [R\u0302, L\u0302] \u2260 0: measurement order changes the outcome."
       },
       {
         "scene": "scene05",
         "beat": "s05_06",
-        "start": 301.1606,
-        "end": 315.6725,
-        "scene_advance_end": 316.0225,
+        "start": 301.0502,
+        "end": 315.5621,
+        "scene_advance_end": 315.9121,
         "caption": "RST applies the established Robertson (1929) & Schr\u00f6dinger (1930) bounds."
       },
       {
         "scene": "scene05",
         "beat": "s05_07",
-        "start": 316.0225,
-        "end": 326.6341,
-        "scene_advance_end": 327.0841,
+        "start": 315.9121,
+        "end": 326.5237,
+        "scene_advance_end": 326.9737,
         "caption": "\u0394R \u00b7 \u0394L \u2265 B_S(\u03a8) = \u221a(Cov\u00b2 + \u03ba_R\u00b2) \u2265 \u00bd|\u27e8[R\u0302, L\u0302]\u27e9| = \u03ba_R."
       },
       {
         "scene": "scene05",
         "beat": "s05_08",
-        "start": 327.0841,
-        "end": 346.4536,
-        "scene_advance_end": 346.8536,
+        "start": 326.9737,
+        "end": 346.3432,
+        "scene_advance_end": 346.7432,
         "caption": "Verified 2\u00d72 witness: \u0394R = 0.48, \u0394L \u2248 0.997, \u0394R\u00b7\u0394L \u2248 0.47852 = B_S."
       },
       {
         "scene": "scene05",
         "beat": "s05_09",
-        "start": 346.8536,
-        "end": 359.8072,
-        "scene_advance_end": 360.6072,
+        "start": 346.7432,
+        "end": 359.6968,
+        "scene_advance_end": 360.4968,
         "caption": "Across 3,200 Haar-random states (d = 2..5), 0 violations occurred."
       },
       {
         "scene": "scene06",
         "beat": "s06_01",
-        "start": 360.6072,
-        "end": 362.4303,
-        "scene_advance_end": 362.7803,
+        "start": 360.4968,
+        "end": 362.3197,
+        "scene_advance_end": 362.6697,
         "caption": "So what breaks the superposition?"
       },
       {
         "scene": "scene06",
         "beat": "s06_02",
-        "start": 362.7803,
-        "end": 372.7046,
-        "scene_advance_end": 373.1046,
+        "start": 362.6697,
+        "end": 372.594,
+        "scene_advance_end": 372.994,
         "caption": "A direct status inquiry (\"So what are we?\") is formalized as a poke P."
       },
       {
         "scene": "scene06",
         "beat": "s06_03",
-        "start": 373.1046,
-        "end": 382.5295,
-        "scene_advance_end": 382.9795,
+        "start": 372.994,
+        "end": 382.419,
+        "scene_advance_end": 382.869,
         "caption": "A poke triggers a latency spike (the silence phase \u03c4_s) prior to resolution."
       },
       {
         "scene": "scene06",
         "beat": "s06_04",
-        "start": 382.9795,
-        "end": 388.136,
-        "scene_advance_end": 388.486,
+        "start": 382.869,
+        "end": 388.0255,
+        "scene_advance_end": 388.3755,
         "caption": "What follows is two mathematically distinct branches\u2014not one operation."
       },
       {
         "scene": "scene06",
         "beat": "s06_05",
-        "start": 388.486,
-        "end": 400.8215,
-        "scene_advance_end": 401.2215,
+        "start": 388.3755,
+        "end": 400.711,
+        "scene_advance_end": 401.111,
         "caption": "Branch 1 (Projective selection): |\u03a8\u27e9 \u2192 P_k|\u03a8\u27e9 / \u2016P_k|\u03a8\u27e9\u2016, entropy \u2192 0."
       },
       {
         "scene": "scene06",
         "beat": "s06_06",
-        "start": 401.2215,
-        "end": 423.6341,
-        "scene_advance_end": 424.4341,
+        "start": 401.111,
+        "end": 423.5236,
+        "scene_advance_end": 424.3236,
         "caption": "Branch 2 (Exit renormalization): w'_i = w_i / (1 \u2212 w_k), bounded at n = 1."
       },
       {
         "scene": "scene07",
         "beat": "s07_01",
-        "start": 424.4341,
-        "end": 428.6824,
-        "scene_advance_end": 429.0324,
+        "start": 424.3236,
+        "end": 428.5719,
+        "scene_advance_end": 428.9219,
         "caption": "Around the core algebra, RST adds three dynamical extensions."
       },
       {
         "scene": "scene07",
         "beat": "s07_02",
-        "start": 429.0324,
-        "end": 439.6791,
-        "scene_advance_end": 440.0791,
+        "start": 428.9219,
+        "end": 439.5685,
+        "scene_advance_end": 439.9685,
         "caption": "1. Periodic Markov drift keeps entropy positive and shifts occupancy."
       },
       {
         "scene": "scene07",
         "beat": "s07_03",
-        "start": 440.0791,
-        "end": 455.1453,
-        "scene_advance_end": 455.5953,
+        "start": 439.9685,
+        "end": 455.0347,
+        "scene_advance_end": 455.4847,
         "caption": "Synthetic model: G4 hits 0.3779 occupancy despite 0.1458 support score."
       },
       {
         "scene": "scene07",
         "beat": "s07_04",
-        "start": 455.5953,
-        "end": 476.2035,
-        "scene_advance_end": 476.6535,
+        "start": 455.4847,
+        "end": 476.0929,
+        "scene_advance_end": 476.5429,
         "caption": "2. Finite n = 8 graphs show smooth percolation crossovers (29.3% at q = 0.20)."
       },
       {
         "scene": "scene07",
         "beat": "s07_05",
-        "start": 476.6535,
-        "end": 495.9462,
-        "scene_advance_end": 496.7462,
+        "start": 476.5429,
+        "end": 495.8357,
+        "scene_advance_end": 496.6357,
         "caption": "3. Binomial P(K \u2265 2) rises with n (capped by B_max = 3); n(A) is conjectural."
       },
       {
         "scene": "scene08",
         "beat": "s08_01",
-        "start": 496.7462,
-        "end": 500.2234,
-        "scene_advance_end": 500.5734,
+        "start": 496.6357,
+        "end": 500.1128,
+        "scene_advance_end": 500.4628,
         "caption": "That epistemic boundary is what holds the framework together."
       },
       {
         "scene": "scene08",
         "beat": "s08_02",
-        "start": 500.5734,
-        "end": 518.3956,
-        "scene_advance_end": 518.7956,
+        "start": 500.4628,
+        "end": 518.2883,
+        "scene_advance_end": 518.6883,
         "caption": "20 Lean 4 modules (0 sorry) verify the algebra; 5 simulations check dynamics."
       },
       {
         "scene": "scene08",
         "beat": "s08_03",
-        "start": 518.7956,
-        "end": 529.152,
-        "scene_advance_end": 529.702,
+        "start": 518.6883,
+        "end": 529.0448,
+        "scene_advance_end": 529.5948,
         "caption": "Hypotheses H1\u2013H4 and the attractiveness conjecture remain empirically untested."
       },
       {
         "scene": "scene08",
         "beat": "s08_04",
-        "start": 529.702,
-        "end": 534.837,
-        "scene_advance_end": 535.387,
+        "start": 529.5948,
+        "end": 534.7297,
+        "scene_advance_end": 535.2797,
         "caption": "Next time a simple question meets a 20-minute pause, you still won't know."
       },
       {
         "scene": "scene08",
         "beat": "s08_05",
-        "start": 535.387,
-        "end": 545.8495,
-        "scene_advance_end": 547.6495,
+        "start": 535.2797,
+        "end": 545.7423,
+        "scene_advance_end": 547.5423,
         "caption": "But at least you'll know why the linear algebra doesn't commute. (rst.745482.xyz)"
       }
     ]

@@ -15,201 +15,201 @@ When someone won't tell you where you stand, we assume they're hiding the list.
 Look closely at how people actually allocate their time.
 
 5
-00:00:18,425 --> 00:00:24,090
+00:00:18,425 --> 00:00:24,004
 One gets weekend dinners. Another gets the 2 a.m. voice notes.
 
 6
-00:00:24,340 --> 00:00:32,204
+00:00:24,254 --> 00:00:32,119
 A third handles logistics. A fourth gets a check-in every few weeks.
 
 7
-00:00:32,754 --> 00:00:36,180
+00:00:32,669 --> 00:00:36,094
 Then one day, someone asks: "So what are we?"
 
 8
-00:00:37,080 --> 00:00:43,859
+00:00:36,994 --> 00:00:43,773
 Maybe the pause isn't dishonesty. Maybe the list never existed.
 
 9
-00:00:44,659 --> 00:00:56,766
+00:00:44,573 --> 00:00:56,681
 Classical matching theory (Gale–Shapley, 1962) starts with a total order.
 
 10
-00:00:57,166 --> 00:01:00,443
+00:00:57,081 --> 00:01:00,358
 That works when comparing candidates along a single dimension.
 
 11
-00:01:00,893 --> 00:01:06,970
+00:01:00,808 --> 00:01:06,885
 The trouble starts when partners specialize in different roles.
 
 12
-00:01:07,320 --> 00:01:17,902
+00:01:07,235 --> 00:01:17,817
 When G1, G2, and G3 peak on disjoint roles, no one Pareto-dominates.
 
 13
-00:01:18,252 --> 00:01:23,306
+00:01:18,167 --> 00:01:23,221
 Flattening incomparable peaks onto one ladder discards structure.
 
 14
-00:01:23,756 --> 00:01:36,929
+00:01:23,671 --> 00:01:36,844
 Pairwise context voting can even cycle: G1 ≻ G2 ≻ G3 ≻ G1.
 
 15
-00:01:37,379 --> 00:01:44,334
+00:01:37,294 --> 00:01:44,249
 Asking "who is first?" without a context asks for an undefined number.
 
 16
-00:01:45,084 --> 00:01:51,854
+00:01:44,999 --> 00:01:51,769
 RST replaces the 1D list with a non-negative role matrix M.
 
 17
-00:01:52,204 --> 00:02:04,717
+00:01:52,119 --> 00:02:04,631
 Rows are partners G1–G4; columns are five distinct functional roles.
 
 18
-00:02:05,117 --> 00:02:14,251
+00:02:05,031 --> 00:02:14,166
 Zero-safe column normalization yields M̃ (guarding empty roles).
 
 19
-00:02:14,601 --> 00:02:25,231
+00:02:14,516 --> 00:02:25,145
 Each partner dominates at least one distinct column of M̃.
 
 20
-00:02:25,681 --> 00:02:32,726
+00:02:25,595 --> 00:02:32,640
 Forcing a scalar score G_i(α) = Σ α_j M̃_ij requires context weights α.
 
 21
-00:02:33,076 --> 00:02:38,380
+00:02:32,990 --> 00:02:38,294
 Under visibility weights α_vis, G1 leads at 0.4167.
 
 22
-00:02:38,730 --> 00:02:45,755
+00:02:38,644 --> 00:02:45,669
 Under support weights α_sup, rank 1 flips to G2 at 0.3508.
 
 23
-00:02:46,205 --> 00:02:58,827
+00:02:46,119 --> 00:02:58,742
 Across 1,000 Dirichlet weightings, all four partners win rank 1 (19%–33%).
 
 24
-00:02:59,627 --> 00:03:07,021
+00:02:59,542 --> 00:03:06,936
 Here is where an earlier version of the model fixed a subtle flaw.
 
 25
-00:03:07,421 --> 00:03:18,115
+00:03:07,336 --> 00:03:18,030
 Weights w ∈ Δ^(n-1) lift to unit state |Ψ⟩ = Σ a_i |e_i⟩ ⊗ |G_i⟩.
 
 26
-00:03:18,465 --> 00:03:32,118
+00:03:18,380 --> 00:03:32,008
 Algebraic analogy only—not literal quantum physics or measured phases.
 
 27
-00:03:32,568 --> 00:03:44,705
+00:03:32,458 --> 00:03:44,595
 The trap: assuming w_k < 1 for all k means nobody is first.
 
 28
-00:03:45,055 --> 00:03:58,155
+00:03:44,945 --> 00:03:58,044
 Counterexample w = (0.99, 0.01): every w_k < 1, yet G1 is still Rank 1.
 
 29
-00:03:58,505 --> 00:04:10,500
+00:03:58,394 --> 00:04:10,390
 True rank-1 indeterminacy requires SharedMaximum ties or context reversals.
 
 30
-00:04:11,300 --> 00:04:17,614
+00:04:11,190 --> 00:04:17,503
 This brings us to the central Rank-Role Uncertainty construction.
 
 31
-00:04:18,014 --> 00:04:25,027
+00:04:17,903 --> 00:04:24,917
 Model "where do I stand?" as R̂ and "what am I to you?" as L̂.
 
 32
-00:04:25,377 --> 00:04:40,104
+00:04:25,267 --> 00:04:39,994
 At zero context rotation (γ = 0), diagonal operators commute: [R̂, L̂] = 0.
 
 33
-00:04:40,554 --> 00:04:49,822
+00:04:40,444 --> 00:04:49,711
 Context shifts rotate the role basis via L̂(γ) = U(γ)† D_L U(γ).
 
 34
-00:04:50,172 --> 00:05:00,711
+00:04:50,061 --> 00:05:00,600
 When γ ≠ 0, [R̂, L̂] ≠ 0: measurement order changes the outcome.
 
 35
-00:05:01,161 --> 00:05:15,672
+00:05:01,050 --> 00:05:15,562
 RST applies the established Robertson (1929) & Schrödinger (1930) bounds.
 
 36
-00:05:16,022 --> 00:05:26,634
+00:05:15,912 --> 00:05:26,524
 ΔR · ΔL ≥ B_S(Ψ) = √(Cov² + κ_R²) ≥ ½|⟨[R̂, L̂]⟩| = κ_R.
 
 37
-00:05:27,084 --> 00:05:46,454
+00:05:26,974 --> 00:05:46,343
 Verified 2×2 witness: ΔR = 0.48, ΔL ≈ 0.997, ΔR·ΔL ≈ 0.47852 = B_S.
 
 38
-00:05:46,854 --> 00:05:59,807
+00:05:46,743 --> 00:05:59,697
 Across 3,200 Haar-random states (d = 2..5), 0 violations occurred.
 
 39
-00:06:00,607 --> 00:06:02,430
+00:06:00,497 --> 00:06:02,320
 So what breaks the superposition?
 
 40
-00:06:02,780 --> 00:06:12,705
+00:06:02,670 --> 00:06:12,594
 A direct status inquiry ("So what are we?") is formalized as a poke P.
 
 41
-00:06:13,105 --> 00:06:22,530
+00:06:12,994 --> 00:06:22,419
 A poke triggers a latency spike (the silence phase τ_s) prior to resolution.
 
 42
-00:06:22,980 --> 00:06:28,136
+00:06:22,869 --> 00:06:28,026
 What follows is two mathematically distinct branches—not one operation.
 
 43
-00:06:28,486 --> 00:06:40,822
+00:06:28,376 --> 00:06:40,711
 Branch 1 (Projective selection): |Ψ⟩ → P_k|Ψ⟩ / ‖P_k|Ψ⟩‖, entropy → 0.
 
 44
-00:06:41,222 --> 00:07:03,634
+00:06:41,111 --> 00:07:03,524
 Branch 2 (Exit renormalization): w'_i = w_i / (1 − w_k), bounded at n = 1.
 
 45
-00:07:04,434 --> 00:07:08,682
+00:07:04,324 --> 00:07:08,572
 Around the core algebra, RST adds three dynamical extensions.
 
 46
-00:07:09,032 --> 00:07:19,679
+00:07:08,922 --> 00:07:19,568
 1. Periodic Markov drift keeps entropy positive and shifts occupancy.
 
 47
-00:07:20,079 --> 00:07:35,145
+00:07:19,968 --> 00:07:35,035
 Synthetic model: G4 hits 0.3779 occupancy despite 0.1458 support score.
 
 48
-00:07:35,595 --> 00:07:56,204
+00:07:35,485 --> 00:07:56,093
 2. Finite n = 8 graphs show smooth percolation crossovers (29.3% at q = 0.20).
 
 49
-00:07:56,654 --> 00:08:15,946
+00:07:56,543 --> 00:08:15,836
 3. Binomial P(K ≥ 2) rises with n (capped by B_max = 3); n(A) is conjectural.
 
 50
-00:08:16,746 --> 00:08:20,223
+00:08:16,636 --> 00:08:20,113
 That epistemic boundary is what holds the framework together.
 
 51
-00:08:20,573 --> 00:08:38,396
+00:08:20,463 --> 00:08:38,288
 20 Lean 4 modules (0 sorry) verify the algebra; 5 simulations check dynamics.
 
 52
-00:08:38,796 --> 00:08:49,152
+00:08:38,688 --> 00:08:49,045
 Hypotheses H1–H4 and the attractiveness conjecture remain empirically untested.
 
 53
-00:08:49,702 --> 00:08:54,837
+00:08:49,595 --> 00:08:54,730
 Next time a simple question meets a 20-minute pause, you still won't know.
 
 54
-00:08:55,387 --> 00:09:05,850
+00:08:55,280 --> 00:09:05,742
 But at least you'll know why the linear algebra doesn't commute. (rst.745482.xyz)

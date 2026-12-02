@@ -200,13 +200,14 @@ render_dashboard() {
     local name="${STAGES[$j]%%|*}"
     local st_dur="${STAGE_ELAPSED[$j]}"
     local badge_col="$C_DIM"
+    local text_col="$C_DIM"
     case "$label" in
-      DONE) badge_col="$C_GREEN" ;;
-      SKIP) badge_col="$C_CYAN" ;;
-      RUN ) badge_col="$C_YELLOW" ;;
-      FAIL) badge_col="$C_RED" ;;
+      DONE) badge_col="$C_GREEN"; text_col="$C_WHITE" ;;
+      SKIP) badge_col="$C_CYAN"; text_col="$C_DIM" ;;
+      RUN ) badge_col="$C_YELLOW"; text_col="${C_BOLD}${C_WHITE}" ;;
+      FAIL) badge_col="$C_RED"; text_col="$C_RED" ;;
     esac
-    printf "  ${badge_col}[%-4s]${C_RESET} %-*.*s %8s\033[K\n" "$label" $((max_w - 20)) $((max_w - 20)) "$name" "$st_dur"
+    printf "  ${badge_col}[%-4s]${C_RESET} ${text_col}%-*.*s${C_RESET} ${C_DIM}%8s${C_RESET}\033[K\n" "$label" $((max_w - 20)) $((max_w - 20)) "$name" "$st_dur"
   done
 
   printf "${C_DIM}%s${C_RESET}\033[K\n" "$rule"
@@ -220,9 +221,31 @@ render_dashboard() {
   local shown=0
   if [[ -s "$LOG_FILE" ]]; then
     while IFS= read -r line; do
-      printf " ${C_DIM}%-.*s${C_RESET}\033[K\n" "$max_w" "$line"
+      local lcol="$C_DIM"
+      if [[ "$line" =~ ^===\ \[ ]]; then
+        lcol="$C_CYAN"
+      elif [[ "$line" =~ (ERROR|FAIL|Traceback|Exception|FileNotFoundError) ]]; then
+        lcol="$C_RED"
+      elif [[ "$line" =~ (WARNING|Animation\ |Rendering|frame=[[:space:]]*[0-9]) ]]; then
+        lcol="$C_YELLOW"
+      elif [[ "$line" =~ (\[IMG\ OK\]|\[SKIP|Built\ |Wrote\ |complete|File\ ready|RAN\ |OK$) ]]; then
+        lcol="$C_GREEN"
+      fi
+      printf " ${lcol}%-.*s${C_RESET}\033[K\n" "$max_w" "$line"
       shown=$((shown + 1))
-    done < <(tail -n "$log_rows" "$LOG_FILE" | tr '\r' '\n' | sed '/^[[:space:]]*$/d' | tail -n "$log_rows")
+    done < <(
+      tail -n 80 "$LOG_FILE" \
+        | awk -v repo="$REPO_ROOT/" '{
+            gsub(/\033\[[0-9;]*[A-Za-z]/, "")
+            sub(/^.*\r/, "")
+            gsub(repo, "./")
+            gsub(/^[[:space:]]+|[[:space:]]+$/, "")
+            if ($0 == "" || $0 ~ /^Manim Community v/ || $0 ~ /^Reading config file/) next
+            if ($0 ~ /^INFO[[:space:]]+Writing/ || $0 ~ /^INFO[[:space:]]+Combining/) next
+            print
+          }' \
+        | tail -n "$log_rows"
+    )
   fi
   while (( shown < log_rows )); do
     printf "\033[K\n"
@@ -275,7 +298,7 @@ for ((i=0; i<TOTAL_STAGES; i++)); do
     echo "=== [$((i+1))/$TOTAL_STAGES] $name ==="
   } >> "$LOG_FILE"
 
-  bash -c "$cmd" >> "$LOG_FILE" 2>&1 &
+  NO_COLOR=1 TERM=dumb COLUMNS=160 bash -c "$cmd" >> "$LOG_FILE" 2>&1 &
   CHILD_PID=$!
 
   while kill -0 "$CHILD_PID" 2>/dev/null; do

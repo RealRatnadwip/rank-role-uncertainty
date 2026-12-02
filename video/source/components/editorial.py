@@ -196,7 +196,7 @@ def make_chat_bubble_card(
             Circle(radius=0.055, fill_color=INK_MUTED, fill_opacity=0.85, stroke_width=0)
             for _ in range(3)
         ]).arrange(RIGHT, buff=0.14).move_to(typing_pill.get_center())
-        latency_lbl = Text("silence phase  τ_s", font=FONT_MONO, font_size=14, color=ACCENT_AMBER)
+        latency_lbl = Text("silence phase  tau_s", font=FONT_MONO, font_size=14, color=ACCENT_AMBER)
         latency_lbl.next_to(typing_pill, RIGHT, buff=0.22)
         group.add(typing_pill, dots, latency_lbl)
     return group

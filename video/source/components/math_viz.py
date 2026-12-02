@@ -147,7 +147,7 @@ def make_role_matrix_table(
     return grid, cells
 
 
-def make_operator_basis_diagram(gamma_deg: float = 0.0, radius: float = 1.65) -> VGroup:
+def make_operator_basis_diagram(gamma_deg: float = 0.0, radius: float = 1.65, psi_label: str = r"|\Psi_2\rangle") -> VGroup:
     """Create a 2D geometric diagram comparing fixed rank basis R against rotated role basis L(gamma)."""
     circ = Circle(radius=radius, stroke_color=BORDER_HAIRLINE, stroke_width=1.4)
     r_x = Arrow(ORIGIN, RIGHT * radius * 1.15, buff=0, stroke_width=2.5, color=ACCENT_COBALT, max_tip_length_to_length_ratio=0.14)
@@ -164,7 +164,7 @@ def make_operator_basis_diagram(gamma_deg: float = 0.0, radius: float = 1.65) ->
     # Example state vector psi in the first quadrant
     psi_dir = np.array([3.0 / 5.0, 4.0 / 5.0, 0.0]) * radius * 0.96
     psi_vec = Arrow(ORIGIN, psi_dir, buff=0, stroke_width=3.2, color=INK_WHITE, max_tip_length_to_length_ratio=0.14)
-    lbl_psi = MathTex(r"|\Psi_2\rangle", color=INK_WHITE, font_size=26).next_to(psi_vec.get_end(), UP, buff=0.10)
+    lbl_psi = MathTex(psi_label, color=INK_WHITE, font_size=26).next_to(psi_vec.get_end(), UP, buff=0.10)
 
     return VGroup(circ, r_x, r_y, lbl_r, l_x, l_y, lbl_l, psi_vec, lbl_psi)
 

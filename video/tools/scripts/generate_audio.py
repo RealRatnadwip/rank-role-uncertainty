@@ -90,16 +90,17 @@ LONG_FORM_BEATS: list[tuple[str, str, float, str, str]] = [
     ("scene08", "s08_02", 0.40, "Twenty self-contained Lean 4 modules verify the finite-dimensional algebra, the zero point nine nine zero point zero one distinction, the Schrödinger and Robertson bounds, and the discrete probability identities with zero unproven placeholders. Five deterministic simulations check the dynamics.", "20 Lean 4 modules (0 sorry) verify the algebra; 5 simulations check dynamics."),
     ("scene08", "s08_03", 0.55, "Meanwhile, all four empirical predictions—from query-order asymmetry to option-supply mediation—remain pre-registered hypotheses awaiting real observational data.", "Hypotheses H1–H4 and the attractiveness conjecture remain empirically untested."),
     ("scene08", "s08_04", 0.55, "So the next time a simple question is met with a twenty-minute pause, you still won't know where you stand.", "Next time a simple question meets a 20-minute pause, you still won't know."),
-    ("scene08", "s08_05", 1.80, "But at least you'll know why the linear algebra doesn't commute.", "But at least you'll know why the linear algebra doesn't commute."),
+    ("scene08", "s08_05", 1.80, "But at least you'll know why the linear algebra doesn't commute. Read the full monograph and Lean 4 proofs at r s t dot 7 4 5 4 8 2 dot x y z.", "But at least you'll know why the linear algebra doesn't commute. (rst.745482.xyz)"),
 ]
 
 SHORT_FORM_BEATS: list[tuple[str, str, float, str, str]] = [
-    ("sf01", "sf_01", 0.90, "Having more than one person in your life doesn't mean nobody is first.", "Having more than one person in your life doesn't mean nobody is first."),
-    ("sf02", "sf_02", 0.70, "It's tempting to think that if two people both hold positive weight in your attention, neither weight equals one—so there's no clear number one.", "If two people both have weight < 1, is nobody first?"),
-    ("sf02", "sf_03", 1.20, "Look at zero point nine nine, zero point zero one. Both weights are positive. Both are strictly less than one. And one person is still overwhelmingly in first place.", "w = (0.99, 0.01): both < 1, yet G1 is overwhelmingly Rank 1."),
-    ("sf03", "sf_04", 1.15, "For nobody to actually come first, you need something stronger: either a genuine tie at the top, or different people dominating completely different roles—so changing the context of the day flips who leads.", "True indeterminacy needs a SharedMaximum tie or context-driven role flips."),
-    ("sf04", "sf_05", 0.95, "That's why asking where do I stand and what am I to you don't always commute—forcing a real mathematical uncertainty bound.", "When rank R̂ and role L̂ don't commute, Robertson's bound applies."),
-    ("sf04", "sf_06", 3.50, "To see how role matrices, non-commuting operators, and the Poke Rule actually work—watch the full eight-minute breakdown.", "Watch the full 8-minute breakdown + Lean 4 proofs."),
+    ("sf01", "sf_01", 0.30, "When someone in a situationship won't tell you where you stand, we assume they're hiding a secret list—first choice, second choice, backup.", "In a situationship, we assume they're hiding a secret list."),
+    ("sf01", "sf_02", 0.40, "Except sometimes, the list doesn't exist.", "Except sometimes, the list doesn't exist."),
+    ("sf02", "sf_03", 0.25, "Instead of ranking, people split jobs. One gets the weekend photos. Another gets the two-a.m. voice notes when something goes wrong.", "One gets weekend photos. Another gets the 2 a.m. voice notes."),
+    ("sf02", "sf_04", 0.40, "A third gets dinner when logistics are tight, and a fourth gets a check-in every few weeks.", "A third gets dinner & logistics. A fourth gets check-ins."),
+    ("sf03", "sf_05", 0.45, "Nobody is first because nobody is doing the whole job—so who looks like number one depends on what day you ask.", "Nobody is #1 because nobody is doing the whole job."),
+    ("sf04", "sf_06", 0.40, "Then someone asks, so what are we—and you stare at a typing indicator for twenty minutes, because forcing a ranking breaks the roles.", "\"So what are we?\" forces a ranking onto separate roles."),
+    ("sf04", "sf_07", 0.90, "Someone actually wrote fifty-five pages of linear algebra and Lean 4 proofs about this exact pause. Full eight-minute breakdown on the channel, and at r s t dot 7 4 5 4 8 2 dot x y z.", "55 pages of math & Lean 4 proofs — full breakdown at rst.745482.xyz."),
 ]
 
 
@@ -177,11 +178,11 @@ async def build_narration(
             mp3_to_pcm_wav(mp3_p, wav_p)
         data, sr = sf.read(str(wav_p), dtype="float32")
         assert sr == SAMPLE_RATE
-        # Trim very faint trailing/leading dead air > 0.002 threshold slightly while keeping breath natural
-        nz = np.where(np.abs(data) > 0.002)[0]
+        # Preserve full natural vocal decay; trim only extended dead air beyond 0.15s
+        nz = np.where(np.abs(data) > 0.0005)[0]
         if len(nz) > 0:
-            start_idx = max(0, int(nz[0]) - int(0.03 * sr))
-            end_idx = min(len(data), int(nz[-1]) + int(0.05 * sr))
+            start_idx = max(0, int(nz[0]) - int(0.05 * sr))
+            end_idx = min(len(data), int(nz[-1]) + int(0.15 * sr))
             data = data[start_idx:end_idx]
 
         dur = len(data) / SAMPLE_RATE
@@ -415,11 +416,12 @@ async def main_async() -> None:
 
     sf_beat_map = {b["beat"]: b for b in sf_manifest["beats"]}
     sf_sfx = [
-        (0.05, "click_matrix.wav", 0.55),
-        (sf_beat_map["sf_03"]["start"], "reveal_low.wav", 0.70),
-        (sf_beat_map["sf_04"]["start"], "click_matrix.wav", 0.50),
-        (sf_beat_map["sf_05"]["start"], "whoosh_soft.wav", 0.55),
-        (sf_beat_map["sf_06"]["start"], "reveal_low.wav", 0.60),
+        (0.05, "poke_ping.wav", 0.45),
+        (sf_beat_map["sf_03"]["start"], "click_matrix.wav", 0.50),
+        (sf_beat_map["sf_04"]["start"], "click_matrix.wav", 0.45),
+        (sf_beat_map["sf_05"]["start"], "whoosh_soft.wav", 0.45),
+        (sf_beat_map["sf_06"]["start"], "poke_ping.wav", 0.55),
+        (sf_beat_map["sf_07"]["start"], "reveal_low.wav", 0.60),
     ]
     mix_audio_master(
         AUDIO_DIR / "short_form_narration.wav",

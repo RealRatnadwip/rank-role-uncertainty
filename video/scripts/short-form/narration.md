@@ -1,36 +1,40 @@
 # Short-Form Narration Script (Voiceover Only)
 
-- **Target Duration**: ~58–60 seconds (`~145` words at crisp ~150 WPM)
-- **Delivery**: Immediate hook on frame 1; dry, clear, conversational precision; no filler intro.
+- **Target Duration**: ~55–58 seconds (`~135` words, natural deadpan pace)
+- **Tone**: Dry, deadpan friend; complete sentences; zero clipped words.
 
 ---
 
-## Segment 01 — Hook (`00:00 – 00:05`)
+## Segment 01 — The Secret List Assumption (`00:00 – 00:09`)
 
-Having more than one person in your life doesn't mean nobody is first.
+When someone in a situationship won't tell you where you stand, we assume they're hiding a secret list—first choice, second choice, backup.
 
-[pause 0.35s]
+[pause 0.30s]
 
-## Segment 02 — The (0.99, 0.01) Trap (`00:05 – 00:22`)
+Except sometimes, the list doesn't exist.
 
-It's tempting to think that if two people both hold positive weight in your attention, neither weight equals one—so there's no clear number one.
+[pause 0.40s]
 
-[pause 0.3s]
+## Segment 02 — Functional Jobs (`00:09 – 00:23`)
 
-Look at zero point nine nine, zero point zero one. Both weights are positive. Both are strictly less than one. And one person is still overwhelmingly in first place.
+Instead of ranking, people split jobs. One gets the weekend photos. Another gets the two-a.m. voice notes when something goes wrong.
 
-[pause 0.4s]
+[pause 0.25s]
 
-## Segment 03 — Ties & Role Switching (`00:22 – 00:40`)
+A third gets dinner when logistics are tight, and a fourth gets a check-in every few weeks.
 
-For nobody to actually come first, you need something stronger: either a genuine tie at the top, or different people dominating completely different roles—so changing the context of the day flips who leads.
+[pause 0.40s]
 
-[pause 0.35s]
+## Segment 03 — Nobody Does the Whole Job (`00:23 – 00:34`)
 
-## Segment 04 — Uncertainty Bridge & CTA (`00:40 – 01:00`)
+Nobody is first because nobody is doing the whole job—so who looks like number one depends on what day you ask.
 
-That's why asking "where do I stand?" and "what am I to you?" don't always commute—forcing a real mathematical uncertainty bound.
+[pause 0.45s]
 
-[pause 0.3s]
+## Segment 04 — The Poke & The 55-Page Math (`00:34 – 00:57`)
 
-To see how role matrices, non-commuting operators, and the Poke Rule actually work—watch the full eight-minute breakdown.
+Then someone asks, "so what are we?"—and you stare at a typing indicator for twenty minutes, because forcing a ranking breaks the roles.
+
+[pause 0.40s]
+
+Someone actually wrote fifty-five pages of linear algebra and Lean 4 proofs about this exact pause. Full eight-minute breakdown on the channel, and at r s t dot 7 4 5 4 8 2 dot x y z.

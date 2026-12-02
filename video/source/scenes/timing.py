@@ -35,7 +35,7 @@ def get_scene_schedule(video_key: str, scene_id: str, fallback_duration: float) 
 
 
 class SceneClock:
-    """Tracks elapsed animation time inside a Manim Scene and aligns animations to audio beats."""
+    """Tracks actual Manim renderer time and aligns animations precisely to audio beats."""
 
     def __init__(self, scene: Any, total_duration: float, beat_offsets: dict[str, float]) -> None:
         self.scene = scene
@@ -43,25 +43,32 @@ class SceneClock:
         self.beat_offsets = beat_offsets
         self.elapsed = 0.0
 
+    def now(self) -> float:
+        try:
+            return float(self.scene.renderer.time)
+        except Exception:
+            return self.elapsed
+
     def play(self, *anims: Any, run_time: float = 1.0, **kwargs: Any) -> None:
         self.scene.play(*anims, run_time=run_time, **kwargs)
-        self.elapsed += run_time
+        self.elapsed = self.now()
 
     def wait(self, duration: float) -> None:
         if duration > 1.0 / 30.0:
-            self.scene.wait(duration)
-            self.elapsed += duration
+            self.scene.wait(duration, frozen_frame=True)
+            self.elapsed = self.now()
 
     def sync_to(self, beat_id: str, lead: float = 0.0) -> None:
         """Wait until the target beat offset (minus optional visual lead time)."""
         if beat_id not in self.beat_offsets:
             return
         target = max(0.0, self.beat_offsets[beat_id] - lead)
-        if target > self.elapsed + (1.0 / 30.0):
-            self.wait(target - self.elapsed)
+        cur = self.now()
+        if target > cur + (1.0 / 30.0):
+            self.wait(target - cur)
 
     def finish(self) -> None:
-        """Pad or hold cleanly until the exact end of the scene audio span."""
-        rem = self.total_duration - self.elapsed
+        """Hold cleanly until the exact end of the scene audio span."""
+        rem = self.total_duration - self.now()
         if rem > 1.0 / 30.0:
             self.wait(rem)

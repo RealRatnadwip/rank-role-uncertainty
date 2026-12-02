@@ -7,6 +7,7 @@ import json
 import os
 import subprocess
 import sys
+import textwrap
 from pathlib import Path
 
 VIDEO_ROOT = Path(__file__).resolve().parents[2]
@@ -88,20 +89,18 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     lines = [header.rstrip()]
     for b in beats:
         txt = b["caption"].strip()
-        # Wrap cleanly into at most 2 balanced lines
-        if len(txt) > max_chars_per_line:
-            words = txt.split()
-            l1, l2 = [], []
-            cur = 0
-            for w in words:
-                if cur + len(w) + 1 <= max_chars_per_line or not l1:
-                    l1.append(w)
-                    cur += len(w) + 1
-                else:
-                    l2.append(w)
-            txt = " ".join(l1) + (r"\N" + " ".join(l2) if l2 else "")
+        wrapped = textwrap.wrap(txt, width=max_chars_per_line, break_long_words=False, break_on_hyphens=False)
+        if len(wrapped) > 2:
+            # Re-balance cleanly into 2 lines if slightly over
+            mid = len(txt) // 2
+            split_idx = txt.rfind(" ", 0, mid + 8)
+            if split_idx == -1:
+                split_idx = txt.find(" ", mid)
+            if split_idx != -1:
+                wrapped = [txt[:split_idx].strip(), txt[split_idx + 1:].strip()]
+        txt_ass = r"\N".join(wrapped)
         lines.append(
-            f"Dialogue: 0,{format_ass_ts(b['start'])},{format_ass_ts(b['end'])},Default,,0,0,0,,{txt}"
+            f"Dialogue: 0,{format_ass_ts(b['start'])},{format_ass_ts(b['end'])},Default,,0,0,0,,{txt_ass}"
         )
     out_ass.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -113,7 +112,14 @@ def render_manim_scene(
     media_dir: Path,
     resolution: str,
     fps: int,
+    skip_existing: bool = False,
 ) -> Path:
+    if skip_existing and (media_dir / "videos").exists():
+        existing = list((media_dir / "videos").rglob(f"{scene_class}.mp4"))
+        if existing:
+            print(f"[SKIP RENDER] Reusing {existing[0]}", flush=True)
+            return existing[0]
+
     scene_path = SOURCE_DIR / "scenes" / scene_file
     w, h = resolution.split(",")
     cmd = [
@@ -124,19 +130,22 @@ def render_manim_scene(
         "--resolution", f"{w},{h}",
         "--fps", str(fps),
         "--format", "mp4",
-        "--disable_caching",
         str(scene_path),
         scene_class,
     ]
     run_checked(cmd, cwd=VIDEO_ROOT)
-    # Find rendered mp4 under media_dir/videos/...
     matches = list((media_dir / "videos").rglob(f"{scene_class}.mp4"))
     if not matches:
         raise FileNotFoundError(f"Expected rendered clip for {scene_class} in {media_dir}")
     return matches[0]
 
 
-def assemble_long_form(preview: bool = False) -> Path:
+def assemble_long_form(
+    preview: bool = False,
+    only_scenes: set[str] | None = None,
+    skip_existing: bool = False,
+    assemble: bool = True,
+) -> Path | None:
     manifest = json.loads((AUDIO_DIR / "timing_manifest.json").read_text(encoding="utf-8"))
     lf = manifest["long_form"]
     out_dir = RENDERS_DIR / ("previews" if preview else "long-form")
@@ -149,9 +158,11 @@ def assemble_long_form(preview: bool = False) -> Path:
 
     clip_paths: list[Path] = []
     for scene_file, scene_class, scene_id in LONG_SCENES:
+        if only_scenes and scene_id not in only_scenes:
+            continue
         media_dir = out_dir / f"manim_{scene_id}"
         clip = render_manim_scene(
-            scene_file, scene_class, CONFIG_DIR / "manim_long.cfg", media_dir, res, fps
+            scene_file, scene_class, CONFIG_DIR / "manim_long.cfg", media_dir, res, fps, skip_existing=skip_existing
         )
         # Normalize each clip exactly to its target audio span duration
         target_dur = float(lf["scenes"][scene_id]["duration"])
@@ -164,6 +175,15 @@ def assemble_long_form(preview: bool = False) -> Path:
             "-an", str(norm_clip),
         ])
         clip_paths.append(norm_clip)
+
+    if not assemble:
+        return None
+
+    all_norm = [out_dir / f"{scene_id}_norm.mp4" for _, _, scene_id in LONG_SCENES]
+    missing = [str(p) for p in all_norm if not p.exists()]
+    if missing:
+        raise FileNotFoundError(f"Missing normalized scene clips for assembly: {missing}")
+    clip_paths = all_norm
 
     concat_txt = out_dir / "concat_list.txt"
     concat_txt.write_text(
@@ -191,17 +211,18 @@ def assemble_long_form(preview: bool = False) -> Path:
 
     final_out = (out_dir / "rst-long-form-preview.mp4") if preview else (EXPORTS_DIR / "rst-long-form.mp4")
     ass_escaped = ass_path.as_posix().replace(":", r"\:")
+    fonts_escaped = (VIDEO_ROOT / "assets" / "fonts").as_posix().replace(":", r"\:")
     run_checked([
         FFMPEG, "-y",
         "-i", str(concat_silent),
         "-i", str(AUDIO_DIR / "long_form_master.wav"),
         "-i", str(EXPORTS_DIR / "rst-long-form.srt"),
-        "-vf", f"ass='{ass_escaped}'",
+        "-vf", f"ass='{ass_escaped}':fontsdir='{fonts_escaped}'",
         "-map", "0:v:0", "-map", "1:a:0", "-map", "2:s:0",
         "-c:v", "libx264", "-preset", "medium", "-crf", "18" if not preview else "23", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
         "-c:s", "mov_text", "-metadata:s:s:0", "language=eng",
-        "-shortest", "-movflags", "+faststart",
+        "-movflags", "+faststart",
         str(final_out),
     ])
     return final_out
@@ -238,25 +259,26 @@ def assemble_short_form(preview: bool = False) -> Path:
         ass_path,
         play_res_x=w_px,
         play_res_y=h_px,
-        font_size=24 if preview else 48,
-        margin_v=185 if preview else 370,
-        margin_lr=42 if preview else 85,
-        max_chars_per_line=34,
+        font_size=22 if preview else 44,
+        margin_v=195 if preview else 390,
+        margin_lr=55 if preview else 120,
+        max_chars_per_line=30,
     )
 
     final_out = (out_dir / "rst-short-form-preview.mp4") if preview else (EXPORTS_DIR / "rst-short-form.mp4")
     ass_escaped = ass_path.as_posix().replace(":", r"\:")
+    fonts_escaped = (VIDEO_ROOT / "assets" / "fonts").as_posix().replace(":", r"\:")
     run_checked([
         FFMPEG, "-y",
         "-i", str(norm_clip),
         "-i", str(AUDIO_DIR / "short_form_master.wav"),
         "-i", str(EXPORTS_DIR / "rst-short-form.srt"),
-        "-vf", f"ass='{ass_escaped}'",
+        "-vf", f"ass='{ass_escaped}':fontsdir='{fonts_escaped}'",
         "-map", "0:v:0", "-map", "1:a:0", "-map", "2:s:0",
         "-c:v", "libx264", "-preset", "medium", "-crf", "18" if not preview else "23", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
         "-c:s", "mov_text", "-metadata:s:s:0", "language=eng",
-        "-shortest", "-movflags", "+faststart",
+        "-movflags", "+faststart",
         str(final_out),
     ])
     return final_out
@@ -268,6 +290,9 @@ def main() -> None:
     parser.add_argument("--short", action="store_true", help="Build short-form 9:16 video.")
     parser.add_argument("--all", action="store_true", help="Build both videos.")
     parser.add_argument("--preview", action="store_true", help="Render low-resolution preview.")
+    parser.add_argument("--scenes", nargs="*", help="Subset of long-form scene IDs (e.g., scene01 scene02).")
+    parser.add_argument("--skip-existing", action="store_true", help="Reuse existing rendered scene MP4s.")
+    parser.add_argument("--no-assemble", action="store_true", help="Render selected scenes without final mux.")
     args = parser.parse_args()
 
     do_long = args.all or args.long
@@ -276,8 +301,14 @@ def main() -> None:
         do_long = do_short = True
 
     if do_long:
-        out = assemble_long_form(preview=args.preview)
-        print(f"Built long-form video: {out}")
+        out = assemble_long_form(
+            preview=args.preview,
+            only_scenes=set(args.scenes) if args.scenes else None,
+            skip_existing=args.skip_existing,
+            assemble=not args.no_assemble,
+        )
+        if out:
+            print(f"Built long-form video: {out}")
     if do_short:
         out = assemble_short_form(preview=args.preview)
         print(f"Built short-form video: {out}")

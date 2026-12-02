@@ -1,52 +1,51 @@
-# Short-Form Script — *The (0.99, 0.01) Trap*
+# Short-Form Script — *The Situationship Role Problem*
 
 - **Format**: 9:16 Vertical (`1080 × 1920`, `30 FPS`)
-- **Target Duration**: ~60 seconds (`00:58 – 01:02`)
-- **Purpose**: Standalone hook introducing the sharpest mathematical correction in RST v1.2 (Model A vs. Model B) and directing viewers to the full ~8-minute documentary explainer.
-- **Safe Margins**: Top `180px`, Bottom `340px` (captions positioned cleanly at `y = 280px–360px` above platform UI zone), Left/Right `85px`.
+- **Target Duration**: ~55–60 seconds
+- **Tone**: Dry, deadpan friend who just discovered someone wrote a 55-page mathematical monograph—with Lean 4 formal proofs—about why you're still staring at a typing indicator at 2 a.m.
+- **Hook**: Role partitioning in a situationship (*weekend photos* vs. *2 a.m. voice notes* vs. *dinner & logistics* vs. *every-few-weeks check-in*) → why nobody is #1 because nobody is doing the whole job → the *"so what are we?"* poke → full 8-minute breakdown + `rst.745482.xyz`. (Zero `(0.99, 0.01)` in the short; saved for the long-form breakdown.)
+- **Safe Margins**: Left `85px`, Right `160px`, Top `180px`, Bottom `340px`.
 
 ---
 
-## Beat 01 — Hook (`00:00 – 00:05`)
+## Beat 01 — Frame-0 Hook (`00:00 – 00:10`, Composed at Frame 0)
 
-**[VISUAL]**: Immediate high-contrast frame on `#0D0E12`. Large white typography: *"MORE THAN ONE PERSON ≠ NOBODY IS FIRST"*. Underneath, two glowing horizontal bars at `0.60` and `0.40` snap instantly into a deceptive silhouette.
-
-**[NARRATION]**:
-> Having more than one person in your life doesn't mean nobody is first.
-
----
-
-## Beat 02 — The Counterexample (`00:05 – 00:20`)
-
-**[VISUAL]**: Reveal the exact weight vector:
-$$\mathbf{w} = (0.99,\; 0.01)$$
-Animate two proportional bars across the vertical canvas: `G1 = 0.99` fills nearly the entire width in cobalt blue, while `G2 = 0.01` is a tiny amber sliver. Show both inequalities `0.99 < 1` and `0.01 < 1` lighting up—followed by the competition rank badge snapping onto `G1` as **RANK 1**.
+**[VISUAL]**: Frame 0 opens already composed on `cafe_table_coffee.jpg` (two espresso cups and a phone on a wooden table) under a moody dark scrim. Top headline in crisp serif: *"Maybe they aren't hiding the list."* Below it, a subtle, understated message thread: `"so what are we?"` with a frozen typing bubble `...` (`20 min ago`).
 
 **[NARRATION]**:
-> It's easy to assume that if two people both hold positive weight in your attention, neither weight equals one—so there's no clear number one.
+> When someone in a situationship won't tell you where you stand, we usually assume they're hiding a secret ranking in their head—a first choice, a second choice, a backup.
 >
-> Look at zero point nine nine, zero point zero one. Both numbers are positive. Both are strictly less than one. And one person is still overwhelmingly in first place.
+> Except sometimes, the list doesn't exist at all.
 
 ---
 
-## Beat 03 — When Nobody Actually Is First (`00:20 – 00:40`)
+## Beat 02 — Role Partitioning (`00:10 – 00:26`)
 
-**[VISUAL]**: Morph the bars into two genuine routes to rank-1 indeterminacy:
-1. `SharedMaximum`: $(0.45, 0.45, 0.10)$ where two bars tie at Rank 1 ($r_1 = r_2 = 1$).
-2. Role matrix $2\times 3$ snippet: `Visibility α` picks $G_1$, `2 a.m. Support α` flips Rank 1 to $G_2$.
+**[VISUAL]**: Four clean, tactile job-card rows slide in with subtle UI clicks—each paired with a distinct muted accent color (matching `rst.745482.xyz` portfolio bars):
+- `01` **Weekend photos** *(the public one)*
+- `02` **2 a.m. voice notes** *(when something goes wrong)*
+- `03` **Dinner & logistics** *(when life gets tight)*
+- `04` **3-week check-ins** *(warm enough to keep the thread alive)*
 
 **[NARRATION]**:
-> For nobody to actually come first, you need something stronger: either a genuine tie at the top, or different people dominating completely different roles—so changing the context of the day flips who leads.
+> Look at what people actually do instead of ranking. One person gets the weekend photos. Someone else gets the two-in-the-morning voice notes when something goes wrong. A third gets dinner when logistics are tight, and a fourth gets a check-in every few weeks—just warm enough to keep the thread alive.
 
 ---
 
-## Beat 04 — Bridge to Uncertainty & Long-Form CTA (`00:40 – 01:00`)
+## Beat 03 — Why Nobody Is #1 (`00:26 – 00:39`)
 
-**[VISUAL]**: Rotate the role basis visually (`R̂` vs `L̂`), displaying the large crisp formula:
-$$\Delta R \cdot \Delta L \;\ge\; \frac{1}{2}\bigl|\langle[\hat{R}, \hat{L}]\rangle\bigr|$$
-Slide smoothly into an editorial end card showing the widescreen thumbnail frame and clean title: **The Mathematics of Not Being Someone's First Choice** — *Full 8-minute breakdown + Lean 4 proofs*.
+**[VISUAL]**: The four role cards compress into a compact $4\times 4$ matrix grid where each person owns a different column peak (`Weekend`, `2 a.m.`, `Logistics`, `Reserve`). A small context slider flips between **Saturday 9 p.m.** (Person 1 lights up `#1`) and **Tuesday 2 a.m.** (Person 2 lights up `#1`).
 
 **[NARRATION]**:
-> That's why asking "where do I stand?" and "what am I to you?" don't always commute—forcing a real mathematical uncertainty bound.
+> Nobody is first because nobody is doing the whole job. Every person is holding up one piece of a system that only works while the pieces stay separate—so who looks like number one depends entirely on what day of the week you ask.
+
+---
+
+## Beat 04 — The "Poke" & 55-Page Payoff (`00:39 – 00:58`)
+
+**[VISUAL]**: Cut back to the `"so what are we?"` message + typing bubble pulsing once (`The Poke Rule`). Behind it, a crisp monochrome specimen plate styled like `rst.745482.xyz`: **55 pages · Lean 4 formal proofs · Rank-Role Uncertainty**, resolving cleanly to the 8-minute video card + `rst.745482.xyz`.
+
+**[NARRATION]**:
+> Then someone finally asks, "so what are we?" And that's why there's a twenty-minute pause—forcing a ranking onto a set of roles breaks the whole arrangement.
 >
-> To see how role matrices, non-commuting operators, and the "Poke Rule" actually work—plus the full Lean 4 proof—watch the eight-minute breakdown on the channel.
+> Someone actually wrote fifty-five pages of linear algebra and formal Lean 4 proofs about this exact pause. The full eight-minute breakdown is on the channel, and at rst.745482.xyz.

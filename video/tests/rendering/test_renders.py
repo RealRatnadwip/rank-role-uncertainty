@@ -83,6 +83,16 @@ class TestRenderedExports(unittest.TestCase):
             self.assertLess(peak, 0.99, f"Clipping detected in {fname}: peak={peak}")
             self.assertGreater(rms, 0.01, f"Audio too quiet in {fname}: rms={rms}")
 
+    def test_no_abrupt_segment_tail_cutoffs(self) -> None:
+        seg_dir = AUDIO_DIR / "segments"
+        if not seg_dir.exists():
+            self.skipTest("Audio segments not generated yet")
+        for wav in sorted(seg_dir.glob("*.wav")):
+            data, sr = sf.read(str(wav), dtype="float32")
+            tail = data[-int(0.04 * sr):]
+            tail_rms = float(np.sqrt(np.mean(tail ** 2)))
+            self.assertLess(tail_rms, 0.005, f"Abrupt tail cutoff in {wav.name}: tail_rms={tail_rms:.5f}")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -46,6 +46,21 @@ FONT_SANS = "IBM Plex Sans"
 FONT_MONO = "IBM Plex Mono"
 
 
+def register_project_fonts() -> None:
+    """Register bundled SIL OFL fonts with Pango/Manim so exact families load without fallback."""
+    if not FONTS_DIR.exists():
+        return
+    try:
+        import manimpango
+        for ttf in sorted(FONTS_DIR.glob("*.ttf")):
+            manimpango.register_font(str(ttf))
+    except Exception:
+        pass
+
+
+register_project_fonts()
+
+
 @dataclass(frozen=True)
 class FormatSpec:
     name: str

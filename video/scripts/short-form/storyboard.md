@@ -1,15 +1,11 @@
 # Short-Form Storyboard (`1080 × 1920`, Vertical 9:16)
 
-- **Canvas**: `1080 × 1920` (`30 FPS`), deep charcoal `#0D0E12`, warm paper `#F1EFEA`.
-- **Vertical Hierarchy**:
-  - Top safe zone (`y = 0..180px`): clear of status bar / top UI.
-  - Upper-mid zone (`y = 220..680px`): bold headline / equation / epistemic tag.
-  - Center focal zone (`y = 680..1360px`): animated bars, compact $2\times 3$ matrix, or rotating operators.
-  - Lower caption band (`y = 1380..1580px`): crisp 2-line captions with high contrast, strictly above bottom `340px` platform overlay zone.
+- **Canvas**: `1080 × 1920` (`30 FPS`), dark obsidian `#0D0E12`, warm ivory `#F1EFEA`.
+- **Safe Margins**: Left `85px`, Right `160px`, Top `180px`, Bottom `340px` (`MarginV = 390` captions).
 
 | Beat | Time | Visual Composition | Motion & Purpose |
 | :--- | :--- | :--- | :--- |
-| **SF-01 Hook** | `00:00–00:05` | Dark card with bold title `"w_k < 1  ≠  NOBODY IS FIRST"` and subtle late-night phone silhouette behind a dark vignette. | Immediate hook; zero fade-in delay. |
-| **SF-02 w99 Counterexample** | `00:05–00:22` | Large LaTeX `\mathbf{w} = (0.99, 0.01)` in upper-mid; two wide proportional bars (`G1: 0.99` cobalt vs `G2: 0.01` amber sliver) in center; `RANK 1` badge snaps onto `G1` alongside `w_1 < 1, w_2 < 1` checkmarks. | Makes `DistributedWeights` vs `UniqueMaximum` intuitive in 2 seconds. |
-| **SF-03 SharedMax & Matrix Flip** | `00:22–00:40` | Bars equalize to `(0.45, 0.45, 0.10)` (`r1 = r2 = 1`), then flip to a compact $2\times 3$ role matrix where `Visibility` vs `2 a.m. Support` reverses the crown from `G1` to `G2`. | Shows the two real routes to rank-1 indeterminacy. |
-| **SF-04 Robertson Tease & CTA** | `00:40–01:00` | Orthogonal rank/role axes rotate out of alignment (`[R̂, L̂] ≠ 0`), revealing `\Delta R \cdot \Delta L \ge \frac{1}{2}|\langle[\hat{R},\hat{L}]\rangle|` (`Robertson 1929`). Resolve to clean CTA card pointing to the 8-minute video. | Creates authentic mathematical curiosity without clickbait. |
+| **SF-01 Hook** | `00:00–00:10` | **Frame 0 composed**: `cafe_table_coffee.jpg` under dark scrim + serif headline *"Maybe they aren't hiding the list."* + minimal `"so what are we?"` chat card with frozen `...` typing pulse. | Immediately recognizable situationship tension without sound. |
+| **SF-02 Role Jobs** | `00:10–00:26` | Four clean role-job rows slide in sequentially (`Weekend photos`, `2 a.m. voice notes`, `Dinner & logistics`, `3-week check-in`) with subtle UI ticks. | Replaces abstract math with lived situationship roles. |
+| **SF-03 Role Matrix Flip** | `00:26–00:39` | Rows compress into a $4\times 4$ matrix with disjoint column peaks; context badge flips `SATURDAY NIGHT → G1 #1` to `TUESDAY 2 A.M. → G2 #1`. | Visually proves why no single ranking holds across contexts. |
+| **SF-04 Poke & 55-Page Card** | `00:39–00:58` | `"so what are we?"` poke breaks the grid; transitions cleanly to monochrome `rst.745482.xyz` card (*55 pages · Lean 4 proofs · 8-minute breakdown*). | Dry deadpan payoff + natural conversion to long-form. |

@@ -194,10 +194,11 @@ render_dashboard() {
   printf "${C_DIM}%s${C_RESET}\033[K\n" "$rule"
   printf "${C_BOLD} PIPELINE STAGES (%d/%d COMPLETE)${C_RESET}\033[K\n" "$done_count" "$TOTAL_STAGES"
 
-  for ((i=0; i<TOTAL_STAGES; i++)); do
-    local label="${STAGE_STATUS[$i]}"
-    local name="${STAGES[$i]%%|*}"
-    local st_dur="${STAGE_ELAPSED[$i]}"
+  local j
+  for ((j=0; j<TOTAL_STAGES; j++)); do
+    local label="${STAGE_STATUS[$j]}"
+    local name="${STAGES[$j]%%|*}"
+    local st_dur="${STAGE_ELAPSED[$j]}"
     local badge_col="$C_DIM"
     case "$label" in
       DONE) badge_col="$C_GREEN" ;;
@@ -314,6 +315,10 @@ if [[ "$IN_ALT_SCREEN" -eq 1 ]]; then
   tput rmcup 2>/dev/null || printf "\033[?1049l"
   tput cnorm 2>/dev/null || printf "\033[?25h"
   IN_ALT_SCREEN=0
+fi
+
+if [[ -z "$FAILED_STAGE" ]] && [[ ! -s "video/exports/rst-short-form.mp4" || ! -s "video/exports/rst-long-form.mp4" ]]; then
+  FAILED_STAGE="Expected MP4 outputs missing in video/exports/"
 fi
 
 TOTAL_ELAPSED=$(fmt_hms $(($(date +%s) - START_EPOCH)))

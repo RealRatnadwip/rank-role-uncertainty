@@ -57,6 +57,9 @@ done
 START_EPOCH=$(date +%s)
 CHILD_PID=""
 IN_ALT_SCREEN=0
+ORIG_STTY=""
+LOG_OFFSET=0
+USER_ABORT=0
 
 # Colors (safe monochrome + subtle semantic accents)
 C_RESET="\033[0m"
@@ -76,9 +79,13 @@ cleanup() {
     wait "$CHILD_PID" 2>/dev/null || true
   fi
   if [[ "$IN_ALT_SCREEN" -eq 1 ]]; then
+    printf "\033[?1006l\033[?1000l" 2>/dev/null || true
     tput rmcup 2>/dev/null || printf "\033[?1049l"
     tput cnorm 2>/dev/null || printf "\033[?25h"
     IN_ALT_SCREEN=0
+  fi
+  if [[ -n "$ORIG_STTY" ]]; then
+    stty "$ORIG_STTY" 2>/dev/null || true
   fi
   exit "$rc"
 }
@@ -210,31 +217,14 @@ render_dashboard() {
     printf "  ${badge_col}[%-4s]${C_RESET} ${text_col}%-*.*s${C_RESET} ${C_DIM}%8s${C_RESET}\033[K\n" "$label" $((max_w - 20)) $((max_w - 20)) "$name" "$st_dur"
   done
 
-  printf "${C_DIM}%s${C_RESET}\033[K\n" "$rule"
-  printf "${C_BOLD} LIVE LOG TAIL (%s)${C_RESET}\033[K\n" "$LOG_FILE"
-
   local used_rows=$((12 + TOTAL_STAGES + 2))
-  local log_rows=$((lines - used_rows - 1))
+  local log_rows=$((lines - used_rows - 2))
   (( log_rows < 3 )) && log_rows=3
-  (( log_rows > 8 )) && log_rows=8
 
-  local shown=0
+  local -a filtered_lines=()
   if [[ -s "$LOG_FILE" ]]; then
-    while IFS= read -r line; do
-      local lcol="$C_DIM"
-      if [[ "$line" =~ ^===\ \[ ]]; then
-        lcol="$C_CYAN"
-      elif [[ "$line" =~ (ERROR|FAIL|Traceback|Exception|FileNotFoundError) ]]; then
-        lcol="$C_RED"
-      elif [[ "$line" =~ (WARNING|Animation\ |Rendering|frame=[[:space:]]*[0-9]) ]]; then
-        lcol="$C_YELLOW"
-      elif [[ "$line" =~ (\[IMG\ OK\]|\[SKIP|Built\ |Wrote\ |complete|File\ ready|RAN\ |OK$) ]]; then
-        lcol="$C_GREEN"
-      fi
-      printf " ${lcol}%-.*s${C_RESET}\033[K\n" "$max_w" "$line"
-      shown=$((shown + 1))
-    done < <(
-      tail -n 120 "$LOG_FILE" \
+    mapfile -t filtered_lines < <(
+      tail -n 2000 "$LOG_FILE" \
         | awk -v repo="$REPO_ROOT/" '{
             gsub(/\033\[[0-9;]*[A-Za-z]/, "")
             sub(/^.*\r/, "")
@@ -244,15 +234,93 @@ render_dashboard() {
             if ($0 ~ /(partial_movie_files|site-packages|\.cfg.?$|utils\.py:|scene_file_writer\.py:)/) next
             if ($0 ~ /^[0-9a-f_]{8,}(\.mp4)?\x27?$/ || (length($0) < 28 && $0 !~ /^(===|OK|RAN |Built|Wrote|\+ )/)) next
             print
-          }' \
-        | tail -n "$log_rows"
+          }'
     )
   fi
+
+  local total_filtered=${#filtered_lines[@]}
+  local max_off=$(( total_filtered > log_rows ? total_filtered - log_rows : 0 ))
+  (( LOG_OFFSET > max_off )) && LOG_OFFSET=$max_off
+  (( LOG_OFFSET < 0 )) && LOG_OFFSET=0
+
+  printf "${C_DIM}%s${C_RESET}\033[K\n" "$rule"
+  if [[ "$LOG_OFFSET" -gt 0 ]]; then
+    printf "${C_BOLD} LOG HISTORY (%s)${C_RESET}  ${C_YELLOW}[SCROLL -%dL / %dL | G: live]${C_RESET}\033[K\n" "$LOG_FILE" "$LOG_OFFSET" "$total_filtered"
+  else
+    printf "${C_BOLD} LIVE LOG (%s)${C_RESET}  ${C_GREEN}[LIVE | %dL]${C_RESET}\033[K\n" "$LOG_FILE" "$total_filtered"
+  fi
+
+  local start=$(( total_filtered - log_rows - LOG_OFFSET ))
+  (( start < 0 )) && start=0
+
+  local shown=0
+  local k line lcol
+  for ((k = start; k < start + log_rows && k < total_filtered; k++)); do
+    line="${filtered_lines[$k]}"
+    lcol="$C_DIM"
+    if [[ "$line" =~ ^===\ \[ ]]; then
+      lcol="$C_CYAN"
+    elif [[ "$line" =~ (ERROR|FAIL|Traceback|Exception|FileNotFoundError) ]]; then
+      lcol="$C_RED"
+    elif [[ "$line" =~ (WARNING|Animation\ |Rendering|frame=[[:space:]]*[0-9]) ]]; then
+      lcol="$C_YELLOW"
+    elif [[ "$line" =~ (\[IMG\ OK\]|\[SKIP|Built\ |Wrote\ |complete|File\ ready|RAN\ |OK$) ]]; then
+      lcol="$C_GREEN"
+    fi
+    printf " ${lcol}%-.*s${C_RESET}\033[K\n" "$max_w" "$line"
+    shown=$((shown + 1))
+  done
   while (( shown < log_rows )); do
     printf "\033[K\n"
     shown=$((shown + 1))
   done
-  printf "\033[J"
+  printf "${C_INV} Up/Down/Wheel: scroll log  PgUp/PgDn: page  G: live  q/Ctrl-C: stop %*s${C_RESET}\033[J" "$((cols > 68 ? cols - 68 : 0))" ""
+}
+
+handle_key_wait() {
+  local key="" esc="" seq="" ch=""
+  IFS= read -rsn1 -t 0.85 key || return 0
+  if [[ "$key" == $'\033' ]]; then
+    IFS= read -rsn1 -t 0.03 esc || return 0
+    if [[ "$esc" == "[" || "$esc" == "O" ]]; then
+      while IFS= read -rsn1 -t 0.02 ch; do
+        seq+="$ch"
+        if [[ "$ch" =~ [A-Za-z~] ]]; then
+          break
+        fi
+      done
+      case "$seq" in
+        A|OA|5~) (( LOG_OFFSET += (seq == "5~" ? 10 : 3) )) ;;
+        B|OB|6~)
+          (( LOG_OFFSET -= (seq == "6~" ? 10 : 3) ))
+          (( LOG_OFFSET < 0 )) && LOG_OFFSET=0
+          ;;
+        F|4~) LOG_OFFSET=0 ;;
+        H|1~) LOG_OFFSET=999999 ;;
+        \<64\;*) (( LOG_OFFSET += 3 )) ;;
+        \<65\;*)
+          (( LOG_OFFSET -= 3 ))
+          (( LOG_OFFSET < 0 )) && LOG_OFFSET=0
+          ;;
+      esac
+    fi
+  else
+    case "$key" in
+      k|K) (( LOG_OFFSET += 2 )) ;;
+      j|J)
+        (( LOG_OFFSET -= 2 ))
+        (( LOG_OFFSET < 0 )) && LOG_OFFSET=0
+        ;;
+      u|U) (( LOG_OFFSET += 10 )) ;;
+      d|D)
+        (( LOG_OFFSET -= 10 ))
+        (( LOG_OFFSET < 0 )) && LOG_OFFSET=0
+        ;;
+      G) LOG_OFFSET=0 ;;
+      g) LOG_OFFSET=999999 ;;
+      q|Q) USER_ABORT=1 ;;
+    esac
+  fi
 }
 
 should_skip_stage() {
@@ -272,8 +340,11 @@ should_skip_stage() {
 
 # Enter alternate full-screen TUI cleanly when attached to a TTY
 if [[ -t 1 ]]; then
+  ORIG_STTY=$(stty -g 2>/dev/null || true)
+  stty -echo -icanon min 0 time 0 2>/dev/null || true
   tput smcup 2>/dev/null || printf "\033[?1049h"
   tput civis 2>/dev/null || printf "\033[?25l"
+  printf "\033[?1000h\033[?1006h" 2>/dev/null || true
   IN_ALT_SCREEN=1
 fi
 
@@ -307,13 +378,24 @@ for ((i=0; i<TOTAL_STAGES; i++)); do
     STAGE_ELAPSED[$i]=$(fmt_hms $((t_now - t0)))
     if [[ "$IN_ALT_SCREEN" -eq 1 ]]; then
       render_dashboard "$i" "$DONE_COUNT"
+      handle_key_wait
+      if [[ "$USER_ABORT" -eq 1 ]]; then
+        kill -TERM "$CHILD_PID" 2>/dev/null || true
+        break
+      fi
+    else
+      sleep 1
     fi
-    sleep 1
   done
 
   wait "$CHILD_PID"
   rc=$?
   CHILD_PID=""
+  if [[ "$USER_ABORT" -eq 1 ]]; then
+    STAGE_STATUS[$i]="FAIL"
+    FAILED_STAGE="Stopped by user at $name"
+    break
+  fi
   t1=$(date +%s)
   STAGE_ELAPSED[$i]=$(fmt_hms $((t1 - t0)))
 

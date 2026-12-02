@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import asyncio
 import json
+import shutil
 import subprocess
+import sys
 import wave
 from pathlib import Path
 
@@ -20,8 +22,9 @@ MUSIC_DIR = VIDEO_ROOT / "assets" / "music"
 SFX_DIR = VIDEO_ROOT / "assets" / "sfx"
 EXPORTS_DIR = VIDEO_ROOT / "exports"
 
-FFMPEG = str(Path.home() / ".local" / "bin" / "ffmpeg.exe")
-FFPROBE = str(Path.home() / ".local" / "bin" / "ffprobe.exe")
+_IS_WIN = sys.platform == "win32"
+FFMPEG = str(Path.home() / ".local" / "bin" / "ffmpeg.exe") if _IS_WIN else (shutil.which("ffmpeg") or str(Path.home() / ".local" / "bin" / "ffmpeg"))
+FFPROBE = str(Path.home() / ".local" / "bin" / "ffprobe.exe") if _IS_WIN else (shutil.which("ffprobe") or str(Path.home() / ".local" / "bin" / "ffprobe"))
 SAMPLE_RATE = 48000
 VOICE_NAME = "en-US-AndrewNeural"
 VOICE_RATE = "-4%"

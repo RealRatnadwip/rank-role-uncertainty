@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -13,7 +15,8 @@ import numpy as np
 VIDEO_ROOT = Path(__file__).resolve().parents[2]
 EXPORTS_DIR = VIDEO_ROOT / "exports"
 AUDIO_DIR = VIDEO_ROOT / "assets" / "audio"
-FFPROBE = str(Path.home() / ".local" / "bin" / "ffprobe.exe")
+_IS_WIN = sys.platform == "win32"
+FFPROBE = str(Path.home() / ".local" / "bin" / "ffprobe.exe") if _IS_WIN else (shutil.which("ffprobe") or str(Path.home() / ".local" / "bin" / "ffprobe"))
 
 
 def ffprobe_json(path: Path) -> dict:

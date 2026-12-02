@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 import textwrap
@@ -17,10 +18,12 @@ AUDIO_DIR = VIDEO_ROOT / "assets" / "audio"
 RENDERS_DIR = VIDEO_ROOT / "renders"
 EXPORTS_DIR = VIDEO_ROOT / "exports"
 
-PYTHON_EXE = str(VIDEO_ROOT / ".venv" / "Scripts" / "python.exe")
-MANIM_EXE = str(VIDEO_ROOT / ".venv" / "Scripts" / "manim.exe")
-FFMPEG = str(Path.home() / ".local" / "bin" / "ffmpeg.exe")
-FFPROBE = str(Path.home() / ".local" / "bin" / "ffprobe.exe")
+_IS_WIN = sys.platform == "win32"
+_VENV_BIN = VIDEO_ROOT / ".venv" / ("Scripts" if _IS_WIN else "bin")
+PYTHON_EXE = str(_VENV_BIN / ("python.exe" if _IS_WIN else "python"))
+MANIM_EXE = str(_VENV_BIN / ("manim.exe" if _IS_WIN else "manim"))
+FFMPEG = str(Path.home() / ".local" / "bin" / "ffmpeg.exe") if _IS_WIN else (shutil.which("ffmpeg") or str(Path.home() / ".local" / "bin" / "ffmpeg"))
+FFPROBE = str(Path.home() / ".local" / "bin" / "ffprobe.exe") if _IS_WIN else (shutil.which("ffprobe") or str(Path.home() / ".local" / "bin" / "ffprobe"))
 
 LONG_SCENES = [
     ("lf_01_04.py", "Scene01ColdOpen", "scene01"),
@@ -38,8 +41,8 @@ def _env_with_tools() -> dict[str, str]:
     env = os.environ.copy()
     extra = [
         str(Path.home() / ".local" / "bin"),
-        r"C:\texlive\2025\bin\windows",
-        str(VIDEO_ROOT / ".venv" / "Scripts"),
+        r"C:\texlive\2025\bin\windows" if _IS_WIN else "/usr/local/texlive/2026/bin/x86_64-linux",
+        str(_VENV_BIN),
     ]
     env["PATH"] = os.pathsep.join(extra) + os.pathsep + env.get("PATH", "")
     env["PYTHONPATH"] = str(VIDEO_ROOT) + os.pathsep + env.get("PYTHONPATH", "")

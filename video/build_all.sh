@@ -234,14 +234,15 @@ render_dashboard() {
       printf " ${lcol}%-.*s${C_RESET}\033[K\n" "$max_w" "$line"
       shown=$((shown + 1))
     done < <(
-      tail -n 80 "$LOG_FILE" \
+      tail -n 120 "$LOG_FILE" \
         | awk -v repo="$REPO_ROOT/" '{
             gsub(/\033\[[0-9;]*[A-Za-z]/, "")
             sub(/^.*\r/, "")
             gsub(repo, "./")
             gsub(/^[[:space:]]+|[[:space:]]+$/, "")
-            if ($0 == "" || $0 ~ /^Manim Community v/ || $0 ~ /^Reading config file/) next
-            if ($0 ~ /^INFO[[:space:]]+Writing/ || $0 ~ /^INFO[[:space:]]+Combining/) next
+            if ($0 == "" || $0 ~ /^(Manim Community v|Reading config file|\[[0-9]{2}\/[0-9]{2}\/[0-9]{2})/) next
+            if ($0 ~ /(partial_movie_files|site-packages|\.cfg.?$|utils\.py:|scene_file_writer\.py:)/) next
+            if ($0 ~ /^[0-9a-f_]{8,}(\.mp4)?\x27?$/ || (length($0) < 28 && $0 !~ /^(===|OK|RAN |Built|Wrote|\+ )/)) next
             print
           }' \
         | tail -n "$log_rows"

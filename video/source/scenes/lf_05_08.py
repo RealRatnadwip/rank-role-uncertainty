@@ -13,6 +13,7 @@ from manim import (
     DOWN,
     FadeIn,
     FadeOut,
+    Group,
     Indicate,
     LEFT,
     Line,

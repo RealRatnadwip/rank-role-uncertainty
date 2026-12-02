@@ -265,13 +265,12 @@ def generate_sfx() -> None:
 
 
 def generate_ambient_music(duration_sec: float, out_wav: Path, seed: int = 101) -> None:
-    """Synthesize a warm, restrained D-minor-9 ambient documentary bed."""
+    """Synthesize a warm, restrained D-minor-9 ambient documentary bed using bounded low RAM."""
     MUSIC_DIR.mkdir(parents=True, exist_ok=True)
     sr = SAMPLE_RATE
-    n_samples = int(np.ceil((duration_sec + 1.0) * sr))
-    t = np.arange(n_samples, dtype=np.float64) / sr
+    total_samples = max(1, int(duration_sec * sr))
 
-    # Slow 16-second chord progression: Dm9 -> Bbmaj7 -> Gm9 -> Asus4
+    # Slow 8-second chord progression: Dm9 -> Bbmaj7 -> Gm9 -> Asus4
     chords = [
         [146.83, 220.00, 261.63, 329.63],  # D3, A3, C4, E4
         [116.54, 174.61, 220.00, 293.66],  # Bb2, F3, A3, D4
@@ -279,37 +278,39 @@ def generate_ambient_music(duration_sec: float, out_wav: Path, seed: int = 101) 
         [110.00, 164.81, 220.00, 293.66],  # A2, E3, A3, D4
     ]
     chord_len = 8.0
-    sig = np.zeros(n_samples, dtype=np.float64)
+    sig = np.zeros(total_samples, dtype=np.float32)
 
     for idx in range(int(np.ceil(duration_sec / chord_len)) + 1):
         c_freqs = chords[idx % len(chords)]
         s0 = int(idx * chord_len * sr)
-        s1 = min(n_samples, int((idx + 1) * chord_len * sr))
-        if s0 >= n_samples:
+        s1 = min(total_samples, int((idx + 1) * chord_len * sr))
+        if s0 >= total_samples:
             break
-        tc = t[s0:s1] - idx * chord_len
-        # Smooth raised-cosine crossfade window across each 8s bar
-        w = np.sin(np.pi * np.clip(tc / chord_len, 0.0, 1.0)) ** 0.75
-        bar = np.zeros_like(tc)
+        tc = (np.arange(s1 - s0, dtype=np.float32) / sr)
+        w = (np.sin(np.pi * np.clip(tc / chord_len, 0.0, 1.0)) ** 0.75).astype(np.float32)
+        bar = np.zeros(s1 - s0, dtype=np.float32)
         for f in c_freqs:
-            bar += 0.25 * np.sin(2 * np.pi * f * tc) + 0.08 * np.sin(2 * np.pi * (f * 1.002) * tc)
-        # Subtle warm bass root
-        bar += 0.30 * np.sin(2 * np.pi * (c_freqs[0] * 0.5) * tc)
-        # Gentle 0.5 Hz pulse
-        pulse = 0.85 + 0.15 * np.sin(2 * np.pi * 0.25 * tc)
+            bar += np.float32(0.25) * np.sin(np.float32(2.0 * np.pi * f) * tc)
+            bar += np.float32(0.08) * np.sin(np.float32(2.0 * np.pi * (f * 1.002)) * tc)
+        bar += np.float32(0.30) * np.sin(np.float32(2.0 * np.pi * (c_freqs[0] * 0.5)) * tc)
+        pulse = np.float32(0.85) + np.float32(0.15) * np.sin(np.float32(2.0 * np.pi * 0.25) * tc)
         sig[s0:s1] += bar * w * pulse
 
-    # Warm low-pass filter at 750 Hz so music never competes with voice formants
+    # Single-pass causal + anti-causal low-pass in float32 using lfilter avoids 200MB+ float64 bursts
+    from scipy.signal import lfilter
     b, a = butter(4, 750 / (0.5 * sr), btype="low")
-    warm = filtfilt(b, a, sig)
-    # Fade in and fade out
-    fade_in = min(n_samples, int(1.5 * sr))
-    fade_out = min(n_samples, int(2.5 * sr))
-    warm[:fade_in] *= np.linspace(0.0, 1.0, fade_in)
-    warm[-fade_out:] *= np.linspace(1.0, 0.0, fade_out)
+    b32, a32 = b.astype(np.float32), a.astype(np.float32)
+    sig[:] = lfilter(b32, a32, sig)
+    sig[::-1] = lfilter(b32, a32, sig[::-1])
 
-    warm = (warm / max(1e-6, np.max(np.abs(warm)))) * 0.14
-    sf.write(str(out_wav), warm[:int(duration_sec * sr)].astype(np.float32), sr, subtype="PCM_16")
+    fade_in = min(total_samples, int(1.5 * sr))
+    fade_out = min(total_samples, int(2.5 * sr))
+    sig[:fade_in] *= np.linspace(0.0, 1.0, fade_in, dtype=np.float32)
+    sig[-fade_out:] *= np.linspace(1.0, 0.0, fade_out, dtype=np.float32)
+
+    peak = float(np.max(np.abs(sig)))
+    sig *= np.float32(0.14 / max(1e-6, peak))
+    sf.write(str(out_wav), sig, sr, subtype="PCM_16")
 
 
 def mix_audio_master(
@@ -318,49 +319,105 @@ def mix_audio_master(
     sfx_events: list[tuple[float, str, float]],
     out_master_wav: Path,
 ) -> None:
-    """Mix narration, envelope-ducked ambient music, and timed SFX with zero-clipping guarantee."""
-    narr, sr = sf.read(str(narration_wav), dtype="float64")
-    mus, _ = sf.read(str(music_wav), dtype="float64")
-    n = len(narr)
-    if len(mus) < n:
-        mus = np.pad(mus, (0, n - len(mus)))
-    else:
-        mus = mus[:n]
+    """Stream-mix narration, envelope-ducked music, and timed SFX in <50MB RAM."""
+    with sf.SoundFile(str(narration_wav)) as nf:
+        sr = nf.samplerate
+        n = nf.frames
+        # Compute 100 Hz speech energy envelope in streaming blocks (~220 KB total for 9 min)
+        hop = max(1, sr // 100)
+        n_frames = (n + hop - 1) // hop
+        env = np.zeros(n_frames, dtype=np.float32)
+        chunk_frames = hop * 500
+        pos = 0
+        nf.seek(0)
+        while pos < n:
+            blk = nf.read(min(chunk_frames, n - pos), dtype="float32", always_2d=False)
+            if blk.ndim > 1:
+                blk = blk[:, 0]
+            f_start = pos // hop
+            n_full = len(blk) // hop
+            if n_full > 0:
+                env[f_start : f_start + n_full] = np.mean(np.abs(blk[: n_full * hop].reshape(n_full, hop)), axis=1)
+            rem = len(blk) - n_full * hop
+            if rem > 0 and (f_start + n_full) < n_frames:
+                env[f_start + n_full] = float(np.mean(np.abs(blk[n_full * hop :])))
+            pos += len(blk)
 
-    # Smooth O(N) moving average speech activity envelope for clean ducking
-    win = int(0.35 * sr)
-    abs_n = np.abs(narr)
-    csum = np.concatenate(([0.0], np.cumsum(abs_n)))
-    half = win // 2
-    idx_hi = np.minimum(n, np.arange(n) + half)
-    idx_lo = np.maximum(0, np.arange(n) - half)
-    speech_energy = (csum[idx_hi] - csum[idx_lo]) / np.maximum(1, idx_hi - idx_lo)
-    duck_gain = np.where(speech_energy > 0.015, 0.38, 0.90)
-    # Smooth gain transitions
-    b, a = butter(2, 3.0 / (0.5 * sr), btype="low")
-    duck_gain = np.clip(filtfilt(b, a, duck_gain), 0.35, 0.95)
+    # Smooth 0.35s activity window and 3 Hz gain transition on tiny 100 Hz array
+    win_f = max(1, int(round(0.35 * (sr / hop))))
+    kernel = np.ones(win_f, dtype=np.float32) / float(win_f)
+    speech_energy = np.convolve(env, kernel, mode="same")
+    duck_env = np.where(speech_energy > 0.015, 0.38, 0.90).astype(np.float64)
+    b, a = butter(2, 3.0 / (0.5 * (sr / hop)), btype="low")
+    duck_env = np.clip(filtfilt(b, a, duck_env), 0.35, 0.95).astype(np.float32)
 
-    sfx_track = np.zeros(n, dtype=np.float64)
+    sfx_loaded: list[tuple[int, np.ndarray, float]] = []
     for t_sec, sfx_name, gain in sfx_events:
         sfx_path = SFX_DIR / sfx_name
         if not sfx_path.exists():
             continue
-        s_data, _ = sf.read(str(sfx_path), dtype="float64")
-        pos = int(round(t_sec * sr))
-        if 0 <= pos < n:
-            end = min(n, pos + len(s_data))
-            sfx_track[pos:end] += gain * s_data[: end - pos]
+        s_data, _ = sf.read(str(sfx_path), dtype="float32")
+        if s_data.ndim > 1:
+            s_data = s_data[:, 0]
+        sfx_loaded.append((int(round(t_sec * sr)), s_data, float(gain)))
 
-    # Stereo subtle width: narration centered, music gently stereoized
-    left = narr * 0.92 + mus * duck_gain * 0.65 + sfx_track * 0.70
-    right = narr * 0.92 + np.roll(mus, int(0.012 * sr)) * duck_gain * 0.65 + sfx_track * 0.70
-    stereo = np.stack([left, right], axis=1)
+    roll_samples = int(0.012 * sr)
+    blk_size = sr * 4  # 4-second blocks (~3 MB total working set)
 
-    peak = float(np.max(np.abs(stereo)))
-    if peak > 0.92:
-        stereo = stereo * (0.92 / peak)
+    def _stream_blocks(scale: float):
+        with sf.SoundFile(str(narration_wav)) as nf, sf.SoundFile(str(music_wav)) as mf:
+            # Prime right-channel delay tail with last roll_samples of music cleanly
+            mf_len = mf.frames
+            prev_tail = np.zeros(roll_samples, dtype=np.float32)
+            if mf_len >= roll_samples and n >= mf_len:
+                mf.seek(mf_len - roll_samples)
+                prev_tail = mf.read(roll_samples, dtype="float32", always_2d=False).astype(np.float32)
+                if prev_tail.ndim > 1:
+                    prev_tail = prev_tail[:, 0]
+                mf.seek(0)
 
-    sf.write(str(out_master_wav), stereo.astype(np.float32), sr, subtype="PCM_16")
+            pos = 0
+            while pos < n:
+                take = min(blk_size, n - pos)
+                narr_blk = nf.read(take, dtype="float32", always_2d=False)
+                if narr_blk.ndim > 1:
+                    narr_blk = narr_blk[:, 0]
+                mus_blk = mf.read(take, dtype="float32", always_2d=False)
+                if mus_blk.ndim > 1:
+                    mus_blk = mus_blk[:, 0]
+                if len(mus_blk) < take:
+                    mus_blk = np.pad(mus_blk, (0, take - len(mus_blk)))
+
+                if roll_samples > 0 and roll_samples <= take:
+                    mus_r = np.concatenate([prev_tail, mus_blk[:-roll_samples]])
+                    prev_tail = mus_blk[-roll_samples:].copy()
+                else:
+                    mus_r = mus_blk
+
+                idx_sample = np.arange(pos, pos + take, dtype=np.float32) / float(hop)
+                duck_blk = np.interp(idx_sample, np.arange(n_frames, dtype=np.float32), duck_env).astype(np.float32)
+
+                sfx_blk = np.zeros(take, dtype=np.float32)
+                for s_pos, s_data, gain in sfx_loaded:
+                    ov_lo = max(pos, s_pos)
+                    ov_hi = min(pos + take, s_pos + len(s_data))
+                    if ov_lo < ov_hi:
+                        sfx_blk[ov_lo - pos : ov_hi - pos] += np.float32(gain) * s_data[ov_lo - s_pos : ov_hi - s_pos]
+
+                common = narr_blk * np.float32(0.92) + sfx_blk * np.float32(0.70)
+                left = (common + mus_blk * duck_blk * np.float32(0.65)) * np.float32(scale)
+                right = (common + mus_r * duck_blk * np.float32(0.65)) * np.float32(scale)
+                yield np.stack([left, right], axis=1)
+                pos += take
+
+    peak = 0.0
+    for st in _stream_blocks(1.0):
+        peak = max(peak, float(np.max(np.abs(st))))
+    scale = (0.92 / peak) if peak > 0.92 else 1.0
+
+    with sf.SoundFile(str(out_master_wav), "w", samplerate=sr, channels=2, subtype="PCM_16") as out_f:
+        for st in _stream_blocks(scale):
+            out_f.write(st)
 
 
 async def main_async() -> None:

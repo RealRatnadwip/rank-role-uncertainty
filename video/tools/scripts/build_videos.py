@@ -37,6 +37,9 @@ LONG_SCENES = [
 ]
 
 
+FFMPEG_THREADS = os.environ.get("RST_FFMPEG_THREADS", "2")
+
+
 def _env_with_tools() -> dict[str, str]:
     env = os.environ.copy()
     extra = [
@@ -171,7 +174,7 @@ def assemble_long_form(
         target_dur = float(lf["scenes"][scene_id]["duration"])
         norm_clip = out_dir / f"{scene_id}_norm.mp4"
         run_checked([
-            FFMPEG, "-y", "-i", str(clip),
+            FFMPEG, "-y", "-threads", FFMPEG_THREADS, "-i", str(clip),
             "-vf", f"fps={fps},scale={w_px}:{h_px}:flags=lanczos,tpad=stop_mode=clone:stop_duration=2",
             "-t", f"{target_dur:.4f}",
             "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
@@ -216,7 +219,7 @@ def assemble_long_form(
     ass_escaped = ass_path.as_posix().replace(":", r"\:")
     fonts_escaped = (VIDEO_ROOT / "assets" / "fonts").as_posix().replace(":", r"\:")
     run_checked([
-        FFMPEG, "-y",
+        FFMPEG, "-y", "-threads", FFMPEG_THREADS,
         "-i", str(concat_silent),
         "-i", str(AUDIO_DIR / "long_form_master.wav"),
         "-i", str(EXPORTS_DIR / "rst-long-form.srt"),
@@ -249,7 +252,7 @@ def assemble_short_form(preview: bool = False) -> Path:
     )
     norm_clip = out_dir / "short_form_silent.mp4"
     run_checked([
-        FFMPEG, "-y", "-i", str(clip),
+        FFMPEG, "-y", "-threads", FFMPEG_THREADS, "-i", str(clip),
         "-vf", f"fps={fps},scale={w_px}:{h_px}:flags=lanczos,tpad=stop_mode=clone:stop_duration=2",
         "-t", f"{target_dur:.4f}",
         "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
@@ -272,7 +275,7 @@ def assemble_short_form(preview: bool = False) -> Path:
     ass_escaped = ass_path.as_posix().replace(":", r"\:")
     fonts_escaped = (VIDEO_ROOT / "assets" / "fonts").as_posix().replace(":", r"\:")
     run_checked([
-        FFMPEG, "-y",
+        FFMPEG, "-y", "-threads", FFMPEG_THREADS,
         "-i", str(norm_clip),
         "-i", str(AUDIO_DIR / "short_form_master.wav"),
         "-i", str(EXPORTS_DIR / "rst-short-form.srt"),

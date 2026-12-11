@@ -106,8 +106,8 @@ state terminates superposition.
 \begin{proposition}[Strict entropy reduction under collapse; \layermath]
 \label{prop:irreversibility}
 If $\mathbf{w}$ initially has at least two positive entries ($H(\mathbf{w}) > 0$), then
-both projective selection onto a single partner ($H(\mathbf{e}_k) = 0$) and unitary-free
-rank-1 projective measurement strictly decrease rank Shannon entropy ($0 < H(\mathbf{w})$).
+projective selection onto a single partner (outcome-conditioned state with $H(\mathbf{e}_k) = 0$)
+strictly decreases rank Shannon entropy ($0 < H(\mathbf{w})$).
 More generally, exit renormalization from a uniform $n$-partner state ($n \ge 2$) reduces
 entropy from $\log_2 n$ to $\log_2(n - 1) < \log_2 n$.
 \end{proposition}
@@ -125,9 +125,23 @@ whenever $\gamma \neq 0$ and $D_L$ mixes basis vectors under $U(\gamma)$, the co
 outcome distribution of a rank query followed by a role query generally differs from
 a role query followed by a rank query. Letting $\Pi_r^{(R)}$ and $\Pi_\ell^{(L)}$ be
 spectral projectors of $\opR$ and $\opL$, L\"uders' sequential measurement probability reads
-$\Prob(r \text{ then } \ell) = \norm{\Pi_\ell^{(L)} \Pi_r^{(R)} \ket{\Psi}}^2$, whereas
-$\Prob(\ell \text{ then } r) = \norm{\Pi_r^{(R)} \Pi_\ell^{(L)} \ket{\Psi}}^2$, which differ
-whenever $\comm{\Pi_r^{(R)}}{\Pi_\ell^{(L)}} \neq 0$.
+$\Prob(r \text{ then } \ell) = \norm{\Pi_\ell^{(L)} \Pi_r^{(R)} \ket{\Psi}}^2$ (the joint
+probability of the two outcomes in that order), whereas
+$\Prob(\ell \text{ then } r) = \norm{\Pi_r^{(R)} \Pi_\ell^{(L)} \ket{\Psi}}^2$. When
+$\comm{\Pi_r^{(R)}}{\Pi_\ell^{(L)}} = 0$ these coincide for every state; when it is
+nonzero they differ for some states $\ket{\Psi}$ (not necessarily every one).
+
+\begin{example}[Question-order effects as an empirical analogue; \layerbehav{}]
+\label{ex:question-order}
+In a Gallup poll, respondents were asked whether each of two political figures was
+honest and trustworthy, and the share answering ``yes'' for each depended on which
+was asked first~\citep{moore2002order}. Order effects of this kind recur widely in
+attitude surveys and have been modeled with non-commuting projectors~\citep{wang2013qq,wang2014pnas}.
+\emph{Relatable case:} ``Do you enjoy spending time with me?'' followed by ``Are we exclusive?''
+tends to feel different from the reverse order, because the first question changes what
+the second one means. This motivates hypothesis H2 (\cref{sec:hypotheses}); it is an
+analogy, not a test of \RST{}.
+\end{example}
 
 \subsection{Re-entry and Superposition Reformation}
 \label{subsec:poke-reentry}

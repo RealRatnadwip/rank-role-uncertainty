@@ -32,6 +32,24 @@ following an explicit eight-part specification.
         attenuation ($>50\%$) of direct coefficient $\beta_1$ once $\log(1 + N_i)$ is entered.
   \item[Falsification conditions:] Zero or negative partial association ($\beta_2 \le 0$)
         or persistent strong $\beta_1 > 0$ wholly unmediated by incoming option volume $N_i$.
+  \item[Prior evidence:] Messaging on a large dating platform shows a steep desirability
+        hierarchy: more desirable users attract disproportionate interest~\citep{bruch2018aspirational},
+        and the hierarchy is consistent across four U.S.\ cities, with response rates falling as the
+        desirability gap grows~\citep{bruch2018aspirational}. This supports the first link
+        ($A \to N$) by analogy. Revealed preferences in another platform also show strong
+        \emph{similarity} preferences~\citep{hitsch2010click}, so desirability is not purely vertical,
+        and high-$A$ users may be \emph{more selective}, the rival named in the confounders.
+        Roughly one in five single U.S.\ adults report having engaged in consensual
+        non-monogamy at some point~\citep{haupert2017cnm}, which gives a non-trivial baseline for
+        concurrent partners, though lifetime experience is not concurrent-partner prevalence. For a critical review of
+        online dating as a setting, see~\citet{finkel2012online}.
+  \item[Preliminary assessment:] \emph{Plausible, untested.} Evidence addresses incoming interest,
+        not concurrent active partners, so the second link ($N \to Y$) and the mediation claim are open.
+  \item[Power and analysis plan:] Logistic mixed model of~\eqref{eq:instrument-regression}; indirect
+        effect $A \to \log(1+N) \to Y$ by bootstrap; report proportion mediated. Simulation
+        (\cref{tab:power}; \texttt{scripts/power\_analysis.py}) shows the stated $N_{\mathrm{subj}} \ge 400$
+        (about $300$ after $25\%$ attrition) gives low power for a modest slope. Recommend
+        $N_{\mathrm{subj}} \ge 1500$ retained for $\ge 70\%$ power at $\beta_2 = 0.2$ log-odds per SD.
 \end{description}
 
 \subsection{Hypothesis H2: Query-Order Asymmetry Under Direct Status Inquiries}
@@ -56,6 +74,21 @@ following an explicit eight-part specification.
         $R\to L$ and $L\to R$ joint contingency tables ($p < 0.01$ via permutation test).
   \item[Falsification conditions:] Symmetric joint response distributions across both query
         orders consistent with commuting classical evaluation.
+  \item[Prior evidence:] Question-order effects are well documented in attitude
+        measurement~\citep{tourangeau1988context,moore2002order}. A quantum question-order model
+        predicts a parameter-free relation (the QQ equality) that was strongly supported in 70 national
+        surveys and two laboratory experiments~\citep{wang2013qq,wang2014pnas}. Two caveats bear directly on \RST{}: a class of
+        classical repeat-choice models also yields the QQ equality with comparable fit~\citep{kellen2018classic},
+        and conventional Hermitian-operator models cannot reconcile order effects with
+        response replicability~\citep{khrennikov2014problem}. A significant asymmetry alone therefore does not
+        discriminate \RST{} from classical accounts.
+  \item[Preliminary assessment:] \emph{Supported by analogy; untested for rank/role in romance.}
+        Strongest literature support of the four hypotheses.
+  \item[Power and analysis plan:] Permutation JSD test as specified, plus the QQ equality as a
+        secondary, sharper criterion (applicable to binary rank and role items; \RST{}-specific).
+        Simulation (\cref{tab:power}) shows $150$ per arm detects only large shifts
+        (total-variation distance $\ge 0.2$ with $\approx 36\%$ power). Recommend $\ge 500$ per arm
+        for $\approx 87\%$ power at distance $0.15$.
 \end{description}
 
 \subsection{Hypothesis H3: Social-Graph Density Amplifies Simultaneous Dissolution}
@@ -80,6 +113,17 @@ following an explicit eight-part specification.
   \item[Falsification conditions:] Multi-partner exits occurring independently of measured
         friend overlap ($\beta_3 \approx 0$) or decreasing with shared social embeddedness due
         to reputational coordination.
+  \item[Prior evidence:] Network structure affects relationship stability~\citep{felmlee2001island},
+        and dissolution (divorce) spreads through social ties~\citep{mcdermott2013divorce};
+        threshold models of diffusion are standard~\citep{granovetter1978threshold,watts2002simple}.
+  \item[Preliminary assessment:] \emph{Plausible, untested.} Existing work concerns single
+        dyads (student dating couples~\citep{felmlee2001island}; marriages~\citep{mcdermott2013divorce}), not simultaneous exits from concurrent partners; the
+        reputational-coordination alternative in the falsification condition is a real competitor.
+  \item[Power and analysis plan:] Discrete-time hazard model clustered by participant. Power depends on
+        poke events, not participants. Assuming $P(\text{poke})=0.35$ over the study and
+        $25\%$ baseline multi-exit, $N_{\mathrm{subj}} = 400$ yields about $140$ pokes, of which about $36$ end in a multi-partner exit,
+        and low power ($\approx 29\%$) for an odds ratio of $1.5$ per SD of density; $N_{\mathrm{subj}} = 1000$
+        gives about $76\%$ (\cref{tab:power}). This is the most underpowered hypothesis.
 \end{description}
 
 \subsection{Hypothesis H4: Regime Switching Dissociates Messaging Share from Stated Rank}
@@ -102,4 +146,67 @@ following an explicit eight-part specification.
         tables) matching qualitative role-regime specialization.
   \item[Falsification conditions:] Constant transition shares across weekday, weekend, and
         stress windows.
+  \item[Prior evidence:] Human behavior shows robust weekly and daily rhythms, for example in
+        mood, which peaks at breakfast time and rises on weekends in Twitter data~\citep{golder2011mood}. In an 18-month mobile-phone study of students in transition,
+        the rank-ordered distribution of calls across contacts (the ``social signature'') persisted
+        despite turnover in who occupied each rank~\citep{saramaki2014signatures}. This gives a
+        baseline for a rank-reversal test, but it also cuts against H4: the signature was robust,
+        and the study did not examine weekday or stress regimes.
+  \item[Preliminary assessment:] \emph{Rhythm documented; partner-specific reversals untested.}
+        Partner availability (shift work) is the dominant alternative explanation.
+  \item[Power and analysis plan:] Multilevel model with partner random effects and partner
+        availability covariates; likelihood-ratio test of regime homogeneity. A message-level
+        $\chi^2$ screen (ignoring clustering, so optimistic) reaches $\approx 86\%$ power for a
+        $0.10$ share shift at $200$ messages per regime and $\approx 57\%$ for a $0.05$ shift at $500$
+        (\cref{tab:power}); apply a design effect for repeated messages per person.
 \end{description}
+
+\subsection{Overall Evidentiary Status and Power}
+\label{subsec:hyp-status}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Status of \RST{}'s four hypotheses against published evidence. No hypothesis is
+confirmed in this paper; ``analogy'' means adjacent, not direct, evidence.}
+\label{tab:hyp-status}
+\begin{tabularx}{\textwidth}{@{}lLLLL@{}}
+\toprule
+ & Closest evidence & Gap & Status & Main threat \\
+\midrule
+H1 & Desirability hierarchy in dating markets & Concurrent partners, mediation & Plausible, untested & Selectivity of high-$A$ users \\
+H2 & Question-order effects; QQ equality & Rank/role items in romance & Supported by analogy & Classical order accounts \\
+H3 & Network effects on dissolution & Simultaneous multi-exit & Plausible, untested & Reputational coordination; low event count \\
+H4 & Weekly rhythms; communication signatures & Partner-specific rank reversals & Rhythm documented & Partner availability \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Monte Carlo power (seed \texttt{202606}; \texttt{scripts/power\_analysis.py}, data in
+\texttt{data/power\_analysis.csv}). Effect sizes are assumptions, not estimates. Selected rows.}
+\label{tab:power}
+\begin{tabularx}{\textwidth}{@{}lLLr@{}}
+\toprule
+ & Scenario & Test ($\alpha$) & Power \\
+\midrule
+H1 & $N=400$, $\beta_2=0.2$ & Wald, logit ($0.01$) & $0.16$ \\
+H1 & $N=1500$, $\beta_2=0.2$ & Wald, logit ($0.01$) & $0.71$ \\
+H2 & $150$/arm, TV $=0.15$ & Permutation JSD ($0.01$) & $0.21$ \\
+H2 & $500$/arm, TV $=0.15$ & Permutation JSD ($0.01$) & $0.87$ \\
+H3 & $N=400$, OR $=1.5$/SD & Logit slope ($0.0125$) & $0.29$ \\
+H3 & $N=1000$, OR $=1.5$/SD & Logit slope ($0.0125$) & $0.76$ \\
+H4 & $500$ msgs/regime, shift $0.05$ & $\chi^2$ ($0.0125$) & $0.57$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\layerempiric{} \textbf{Multiplicity and registration.} Four confirmatory tests are
+controlled by Holm correction at family-wise $\alpha = 0.05$ (first-step threshold $0.0125$).
+Pre-registration (for example on OSF) is a to-do and is not claimed here. \textbf{Interpretation.}
+The literature makes each hypothesis reasonable but confirms none: RST's specific rank and role
+operators, and the claim that evasiveness is structural rather than strategic, remain untested.
+Under the specified minimum samples, H1 and H3 would likely miss modest true effects, so null
+results there should not be read as falsification.

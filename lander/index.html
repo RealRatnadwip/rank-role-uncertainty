@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RST</title>
-  <meta name="description" content="Relational Superposition Theory: formal monograph, deterministic simulations, and Lean 4 verification for concurrent role-partitioned relational portfolios." />
+  <meta name="description" content="Relational Superposition Theory: formal monograph, deterministic simulations, Lean 4 verification, and literature-grounded hypotheses with power analysis for concurrent role-partitioned relational portfolios." />
   <meta name="theme-color" content="#060606" />
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -29,6 +29,8 @@
         <a href="#paper" class="nav-link">Model</a>
         <a href="#lean" class="nav-link">Lean 4</a>
         <a href="#hypotheses" class="nav-link">Hypotheses</a>
+        <a href="#status" class="nav-link">Status</a>
+        <a href="#evidence" class="nav-link">Evidence</a>
         <a href="https://raw.githubusercontent.com/RealRatnadwip/rank-role-uncertainty/main/paper/output/rank-role-uncertainty.pdf" class="nav-cta" download="rank-role-uncertainty.pdf" rel="noopener noreferrer">PDF</a>
       </nav>
     </div>
@@ -39,7 +41,7 @@
     <section class="hero-section" id="hero">
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="hero-index">MONOGRAPH NO. 01 // 55 PAGES // LEAN 4.36.0</p>
+          <p class="hero-index">MONOGRAPH NO. 01 // LEAN 4.36.0</p>
           <h1 class="hero-title">
             The Rank-Role<br />
             <em>Uncertainty</em> Principle
@@ -259,6 +261,7 @@
       <div class="section-header">
         <span class="section-index">04 // UNSOLVED EMPIRICAL HYPOTHESES</span>
         <h2 class="section-title">Open claims awaiting observational data</h2>
+        <p class="section-sub">Literature status and statistical power, not results. No hypothesis is confirmed.</p>
       </div>
 
       <div class="hyp-grid">
@@ -270,6 +273,13 @@
             primarily through incoming viable option count n(A), rather than selectivity effects,
             remains open and untested.
           </p>
+          <p class="status-line"><span class="status-pill">PLAUSIBLE, UNTESTED</span></p>
+          <p class="evidence-line">
+            Evidence: online dating shows a steep desirability hierarchy (Bruch &amp; Newman 2018), which
+            supports only the first link. Selectivity of high-A users is the live rival.<br />
+            Power: the planned N = 400 gives about 16% power for a modest slope; about 1,500 retained
+            participants are needed for about 70%.
+          </p>
         </article>
 
         <article class="panel">
@@ -278,6 +288,13 @@
           <p>
             Tests whether querying ordinal rank prior to functional role shifts conditional response
             distributions asymmetrically relative to querying role before rank.
+          </p>
+          <p class="status-line"><span class="status-pill">SUPPORTED BY ANALOGY</span></p>
+          <p class="evidence-line">
+            Evidence: question-order effects are well documented, and a quantum model's QQ equality was
+            strongly supported in 70 national surveys (Wang et al. 2014). Classical models can also reproduce
+            it (Kellen et al. 2018), so an asymmetry alone does not separate the accounts.<br />
+            Power: 150 per arm detects only large shifts; about 500 per arm gives about 87% at a moderate one.
           </p>
         </article>
 
@@ -288,6 +305,13 @@
             Tests whether higher mutual-acquaintance density q increases multi-partner exit hazard
             inside 14 days after a status inquiry, holding active count n constant.
           </p>
+          <p class="status-line"><span class="status-pill">PLAUSIBLE, UNTESTED</span></p>
+          <p class="evidence-line">
+            Evidence: social networks affect relationship stability and divorce (Felmlee 2001;
+            McDermott et al. 2013), but not simultaneous exits from concurrent partners.<br />
+            Power: the most underpowered. N = 400 gives about 29% for an odds ratio of 1.5 per SD;
+            N = 1,000 gives about 76%.
+          </p>
         </article>
 
         <article class="panel">
@@ -297,6 +321,100 @@
             Tests whether weekday, weekend, and stress communication shares produce systematic
             rank reversals relative to baseline self-reported priority.
           </p>
+          <p class="status-line"><span class="status-pill">RHYTHM DOCUMENTED</span></p>
+          <p class="evidence-line">
+            Evidence: weekly rhythms exist (Golder &amp; Macy 2011), but a person's contact signature
+            persists over time (Saram&auml;ki et al. 2014), which cuts against H4. Partner availability is the main confound.<br />
+            Power: a message-level screen reaches about 57% for a 0.05 share shift at 500 messages per regime (optimistic; ignores clustering).
+          </p>
+        </article>
+      </div>
+      <p class="fine-print">
+        Power figures are Monte Carlo estimates under assumed effect sizes (seed 202606,
+        <code>scripts/power_analysis.py</code>), not estimates from data.
+      </p>
+    </section>
+
+    <!-- 05 // RESEARCH STATUS & ROADMAP -->
+    <section id="status" class="section-block reveal">
+      <div class="section-header">
+        <span class="section-index">05 // RESEARCH STATUS &amp; ROADMAP</span>
+        <h2 class="section-title">Where the work stands, and what comes next</h2>
+      </div>
+
+      <ol class="phase-list">
+        <li class="phase is-done">
+          <span class="phase-index">PHASE 1</span>
+          <span class="phase-state">DONE</span>
+          <h4>Formal model and proofs</h4>
+          <p>Role matrix, rank and role observables, poke rule, cascade model. Lean 4 verifies 20 modules with 0 sorry; synthetic simulations are seeded and reproducible.</p>
+        </li>
+        <li class="phase is-done">
+          <span class="phase-index">PHASE 2</span>
+          <span class="phase-state">DONE</span>
+          <h4>Physics and citation audit</h4>
+          <p>Uncertainty witness recomputed; two overstated sentences corrected. 33 added citations checked against the sources' own abstracts, with an evidence ledger in Appendix F.</p>
+        </li>
+        <li class="phase is-done">
+          <span class="phase-index">PHASE 3</span>
+          <span class="phase-state">DONE</span>
+          <h4>Literature evidence and power analysis</h4>
+          <p>Each of H1&ndash;H4 now carries prior evidence, a calibrated status, and a sample-size analysis. The planned minimums are too small for modest effects in H1 and H3.</p>
+        </li>
+        <li class="phase is-next">
+          <span class="phase-index">PHASE 4</span>
+          <span class="phase-state">NEXT</span>
+          <h4>Pre-registration and pilot</h4>
+          <p>Register the analysis plan (not yet done), revise sample targets, and pilot the diary and survey instruments.</p>
+        </li>
+        <li class="phase">
+          <span class="phase-index">PHASE 5</span>
+          <span class="phase-state">NOT STARTED</span>
+          <h4>Data collection</h4>
+          <p>Randomized rank/role order experiment for H2; longitudinal diary cohort for H1, H3 and H4.</p>
+        </li>
+        <li class="phase">
+          <span class="phase-index">PHASE 6</span>
+          <span class="phase-state">NOT STARTED</span>
+          <h4>Analysis, revision, replication</h4>
+          <p>Test the four hypotheses with Holm correction, report nulls, and revise the model where data disagree.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 06 // EVIDENCE & SOURCES -->
+    <section id="evidence" class="section-block reveal">
+      <div class="section-header">
+        <span class="section-index">06 // EVIDENCE &amp; SOURCES</span>
+        <h2 class="section-title">What the literature does and does not show</h2>
+      </div>
+
+      <div class="two-col">
+        <article class="panel">
+          <h3>Supported by adjacent research</h3>
+          <ul class="clean-list">
+            <li><strong>Preferences are built when asked:</strong> elicitation and context change the weights people give attributes (Lichtenstein &amp; Slovic 2006; Tversky, Sattath &amp; Slovic 1988).</li>
+            <li><strong>Stated ideals are weak predictors:</strong> they failed to predict desire at speed dating (Eastwick &amp; Finkel 2008) and show small matching effects at scale (Eastwick et al. 2025).</li>
+            <li><strong>Order matters in surveys:</strong> Moore 2002; Wang &amp; Busemeyer 2013.</li>
+            <li><strong>Relational uncertainty is measurable:</strong> Knobloch &amp; Solomon 1999.</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <h3>Not shown, and counter-evidence</h3>
+          <p>
+            No cited work tests RST's rank and role operators or any value of the situationship constant &kappa;.
+            Classical repeat-choice models also reproduce the QQ equality (Kellen et al. 2018), and
+            Hermitian-operator models face a tension between order effects and repeated answers
+            (Khrennikov et al. 2014).
+          </p>
+          <p>
+            &ldquo;Decoherence&rdquo; here is an analogy: the cascade is graph percolation, not environment-induced
+            decoherence (Zurek 2003). Complex phases are an algebraic encoding, not a measured quantity.
+          </p>
+          <div class="code-strip">
+            <code>Full claim-by-claim ledger: monograph Appendix F</code>
+          </div>
         </article>
       </div>
     </section>
@@ -318,8 +436,8 @@
       </div>
 
       <div class="footer-col footer-right">
-        <p class="footer-status" id="updateStatus" data-fallback-ts="2026-11-27T00:09:00Z">
-          Last updated: 2026-11-27 00:09:00 UTC (v1.2)
+        <p class="footer-status" id="updateStatus" data-fallback-ts="2026-12-12T00:00:00Z">
+          Last updated: 2026-12-12 00:00:00 UTC (v1.2)
         </p>
         <p class="footer-links">
           <a href="https://raw.githubusercontent.com/RealRatnadwip/rank-role-uncertainty/main/paper/output/rank-role-uncertainty.pdf" download="rank-role-uncertainty.pdf" rel="noopener noreferrer">Download PDF</a>

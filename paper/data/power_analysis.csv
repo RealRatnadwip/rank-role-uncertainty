@@ -1,0 +1,31 @@
+hypothesis,scenario,test,alpha,power
+H1,N=300; a=0.5; b=0.2; d=0.1,beta2>0 Wald,0.01,0.120
+H1,N=300; a=0.5; b=0.35; d=0.1,beta2>0 Wald,0.01,0.460
+H1,N=400; a=0.5; b=0.2; d=0.1,beta2>0 Wald,0.01,0.163
+H1,N=400; a=0.5; b=0.35; d=0.1,beta2>0 Wald,0.01,0.535
+H1,N=600; a=0.5; b=0.2; d=0.1,beta2>0 Wald,0.01,0.247
+H1,N=600; a=0.5; b=0.35; d=0.1,beta2>0 Wald,0.01,0.797
+H1,N=1000; a=0.5; b=0.2; d=0.1,beta2>0 Wald,0.01,0.500
+H1,N=1000; a=0.5; b=0.35; d=0.1,beta2>0 Wald,0.01,0.950
+H1,N=1500; a=0.5; b=0.2; d=0.1,beta2>0 Wald,0.01,0.708
+H1,N=1500; a=0.5; b=0.35; d=0.1,beta2>0 Wald,0.01,1.000
+H2,n/arm=150; TV=0.1,permutation JSD,0.01,0.050
+H2,n/arm=150; TV=0.15,permutation JSD,0.01,0.205
+H2,n/arm=150; TV=0.2,permutation JSD,0.01,0.360
+H2,n/arm=300; TV=0.15,permutation JSD,0.01,0.550
+H2,n/arm=500; TV=0.15,permutation JSD,0.01,0.870
+H2,n/arm=800; TV=0.15,permutation JSD,0.01,0.985
+H2,n/arm=800; TV=0.1,permutation JSD,0.01,0.680
+H2,n/arm=1500; TV=0.1,permutation JSD,0.01,0.955
+H3,N=400; P(poke)=.35; base=.25; OR/SD=1.5; multi-exit outcomes~36,"logit slope q (two-sided alpha, positive direction)",0.0125,0.290
+H3,N=400; P(poke)=.35; base=.25; OR/SD=2.0; multi-exit outcomes~38,"logit slope q (two-sided alpha, positive direction)",0.0125,0.818
+H3,N=1000; P(poke)=.35; base=.25; OR/SD=1.5; multi-exit outcomes~90,"logit slope q (two-sided alpha, positive direction)",0.0125,0.762
+H3,N=1000; P(poke)=.35; base=.25; OR/SD=2.0; multi-exit outcomes~95,"logit slope q (two-sided alpha, positive direction)",0.0125,0.998
+H3,N=2000; P(poke)=.35; base=.25; OR/SD=1.5; multi-exit outcomes~180,"logit slope q (two-sided alpha, positive direction)",0.0125,0.985
+H3,N=2000; P(poke)=.35; base=.25; OR/SD=2.0; multi-exit outcomes~189,"logit slope q (two-sided alpha, positive direction)",0.0125,1.000
+H4,msgs/regime=200; shift=0.05,chi2 homogeneity (message-level),0.0125,0.193
+H4,msgs/regime=200; shift=0.1,chi2 homogeneity (message-level),0.0125,0.863
+H4,msgs/regime=500; shift=0.05,chi2 homogeneity (message-level),0.0125,0.565
+H4,msgs/regime=500; shift=0.1,chi2 homogeneity (message-level),0.0125,1.000
+H4,msgs/regime=1000; shift=0.05,chi2 homogeneity (message-level),0.0125,0.945
+H4,msgs/regime=1000; shift=0.1,chi2 homogeneity (message-level),0.0125,1.000
